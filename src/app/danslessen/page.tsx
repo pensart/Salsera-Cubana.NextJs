@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { FaCalendarCheck } from "react-icons/fa6";
 import PageHeader from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
-import { sanityClient } from "@/lib/sanity";
+import { SANITY_CACHE_TAG, sanityClient } from "@/lib/sanity";
 
 export const metadata = pageMetadata({
   title: "Lessen",
@@ -33,7 +33,8 @@ const LESSON_DATES_QUERY = `*[_id == "lessonSchedule"][0].dates`;
 /** Upcoming lessons from Sanity, grouped by week. Past dates drop off on their own. */
 async function getLessonSchedule() {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
+  cacheTag(SANITY_CACHE_TAG);
 
   const lessonDates =
     await sanityClient.fetch<string[] | null>(LESSON_DATES_QUERY);

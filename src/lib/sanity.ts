@@ -12,6 +12,11 @@ export const sanityClient = createClient({
   projectId,
   dataset: process.env.SANITY_DATASET ?? "production",
   apiVersion: "2026-11-01",
-  useCdn: true,
+  // Next.js caches the results itself. Skipping the Sanity CDN means a refresh
+  // right after publishing always reads the new content.
+  useCdn: false,
   perspective: "published",
 });
+
+/** Cache tag on every Sanity query. /api/revalidate/ clears it on publish. */
+export const SANITY_CACHE_TAG = "sanity";

@@ -1,6 +1,6 @@
 import type { PortableTextBlock } from "@portabletext/react";
-import { cacheLife } from "next/cache";
-import { sanityClient } from "@/lib/sanity";
+import { cacheLife, cacheTag } from "next/cache";
+import { SANITY_CACHE_TAG, sanityClient } from "@/lib/sanity";
 
 export type EventDate = {
   start: string;
@@ -46,7 +46,8 @@ const timeOf = (value: string) => new Date(value).getTime();
 /** Events that still have a date to come, with the next one first. */
 export async function getUpcomingEvents(): Promise<SiteEvent[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("hours");
+  cacheTag(SANITY_CACHE_TAG);
 
   const now = new Date();
   const events = await sanityClient.fetch<SiteEvent[]>(UPCOMING_EVENTS_QUERY, {

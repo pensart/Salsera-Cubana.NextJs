@@ -27,7 +27,7 @@ src/
 
 ## Content
 
-Lesson dates and events are managed in Sanity, in the separate `Salsera-Cubana.Sanity-main` folder. Copy `.env.example` to `.env.local` and fill in the project ID before running the site, and add the same values to your host. Published changes appear on the site within a few minutes.
+Lesson dates and events are managed in Sanity, in the separate `Salsera-Cubana.Sanity-main` folder. Copy `.env.example` to `.env.local` and fill in the project ID before running the site, and add the same values to your host. Published changes appear on the site at once: a Sanity webhook calls `/api/revalidate/`, which clears the cache. Set `SANITY_REVALIDATE_SECRET` on the host and use the same secret in the webhook.
 
 ## Icons
 
