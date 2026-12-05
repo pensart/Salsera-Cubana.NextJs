@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://salsera-cubana.be";
 
 const DEFAULT_DESCRIPTION =
-  "Dansles Cubaanse Salsa voor beginners en gevorderden. Flexibel lesrooster met herhaaldagen en maandelijkse Salsa party's. Start jouw dansavontuur bij de leukste dansschool in Genk en Zolder, Limburg België.";
+  "Dansles Cubaanse Salsa voor beginners en gevorderden. Flexibel lesrooster met herhaaldagen en maandelijkse Salsa party's. Start jouw dansavontuur bij de leukste dansschool in Genk en Zonhoven, Limburg België.";
 
 const OG_IMAGE = "/images/opengraph.jpg";
 

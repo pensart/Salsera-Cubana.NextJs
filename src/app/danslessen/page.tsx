@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "Lessen",
   path: "/danslessen/",
   description:
-    "Cubaanse Salsa danslessen in Genk en Zolder voor beginners en half gevorderden. Flexibel lesrooster op maandag, donderdag en zondag. Herhaal gratis je les op meerdere dagen. Ontdek onze unieke lesmethode met nieuwe figuren en uitgebreide herhaling.",
+    "Salsa Cubana, Salsa Suelta en Bachata danslessen in Genk en Zonhoven voor beginners en halfgevorderden. Lessen op maandag in Genk, op donderdag en vrijdag in Zonhoven. Herhaal gratis je les op meerdere dagen. Ontdek onze unieke lesmethode met nieuwe figuren en uitgebreide herhaling.",
 });
 
 const dateFormatter = new Intl.DateTimeFormat("nl-BE", {
@@ -100,6 +100,55 @@ function LocationCard({
   );
 }
 
+type Lesson = { time: string; style: string; level?: string };
+
+function LessonList({ lessons }: { lessons: Lesson[] }) {
+  return lessons.map(({ time, style, level }) => (
+    <p key={time}>
+      {time} {style}
+      {level && (
+        <>
+          <br />
+          <small className="text-foreground/75 uppercase">{level}</small>
+        </>
+      )}
+    </p>
+  ));
+}
+
+const MIMOSA_ROUTE_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=Molenweg+163+Zonhoven+Belgium";
+
+const MONDAY_LESSONS = (
+  <LessonList
+    lessons={[
+      { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+      { time: "20:00", style: "Bachata", level: "Beginners Plus" },
+      { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
+    ]}
+  />
+);
+
+const THURSDAY_LESSONS = (
+  <LessonList
+    lessons={[
+      { time: "19:00", style: "Bachata", level: "Beginners" },
+      { time: "20:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+      { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
+    ]}
+  />
+);
+
+const FRIDAY_LESSONS = (
+  <LessonList
+    lessons={[
+      { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+      { time: "20:00", style: "Salsa Cubana", level: "Beginners" },
+      { time: "21:00", style: "Salsa Suelta" },
+    ]}
+  />
+);
+
 export default async function DanslessenPage() {
   const { year, datesByWeek } = await getLessonSchedule();
 
@@ -114,58 +163,65 @@ export default async function DanslessenPage() {
             </h2>
             <div className="flex flex-col md:flex-row justify-center gap-grid">
               <LocationCard
-                days="Maandag"
+                days="Maandag · Genk"
                 name="Casa Papá Giovanni"
                 address="Noordlaan 111, Genk"
                 routeUrl="https://www.google.com/maps/dir/?api=1&destination=Noordlaan+111+Genk+Belgium"
               >
-                <p>19:00 Beginners.</p>
-                <p>20:00 Halfgevorderd.</p>
-                <p>
-                  21:00 Halfgevorderd plus <br />
-                  <small className="text-foreground/75">
-                    RUEDA BEGINNERS EN FIGUREN
-                  </small>
-                </p>
-                <p>
-                  <br />
-                </p>
+                {MONDAY_LESSONS}
               </LocationCard>
               <LocationCard
-                days="Donderdag & zondag"
-                name="Dancing Grand Prix"
-                address="Sterrenwacht 149, Zolder"
-                routeUrl="https://www.google.com/maps/dir/?api=1&destination=Sterrenwacht+147+Zolder+Belgium"
+                days="Donderdag · Zonhoven"
+                name="Café Mimosa"
+                address="Molenweg 163, Zonhoven"
+                routeUrl={MIMOSA_ROUTE_URL}
               >
-                <p>15u30 beginners.</p>
-                <p>16u30 Halfgevorderde.</p>
-                <p>
-                  17u30 Halfgevorderde plus <br />
-                  <small className="text-foreground/75">
-                    RUEDA BEGINNERS EN FIGUREN
-                  </small>
-                </p>
-                <p>
-                  18u30 Bachata Sensual beginners. <br />
-                  <small className="text-foreground/75">
-                    BACHATA IS ENKEL OP ZONDAG
-                  </small>
-                </p>
+                {THURSDAY_LESSONS}
+              </LocationCard>
+              <LocationCard
+                days="Vrijdag · Zonhoven"
+                name="Café Mimosa"
+                address="Molenweg 163, Zonhoven"
+                routeUrl={MIMOSA_ROUTE_URL}
+              >
+                {FRIDAY_LESSONS}
               </LocationCard>
             </div>
             <div className="mt-10">
               <h2 className="text-2xl md:text-3xl text-center leading-none uppercase text-white font-title mb-6">
                 Extra info
               </h2>
-              <div className="text-center">
-                <div className="text-xl text-foreground/50">
-                  --- Les van zondag 13 September is verplaatst naar zondag 15
-                  November --- <br />
-                  --- Les van zondag 18 oktober is verplaatst naar zondag 22
-                  November --- <br />
-                  --- Zondag 13 September en zondag 18 Oktober geen social
-                  dansavond. ---
-                </div>
+              <div className="max-w-2xl mx-auto space-y-4">
+                <p className="text-center">
+                  Lesseizoen van{" "}
+                  <span className="text-primary">maandag 18 januari</span> tot{" "}
+                  <span className="text-primary">vrijdag 4 juni 2027</span>.
+                  Elke les duurt 1 uur, inschrijven is verplicht.
+                </p>
+                <ul className="list-disc space-y-2 pl-4">
+                  <li>
+                    <span className="text-primary">Salsa Cubana:</span> reeks
+                    van 10 weken, €90.
+                  </li>
+                  <li>
+                    <span className="text-primary">Salsa Suelta:</span> reeks
+                    van 10 weken, €85.
+                  </li>
+                  <li>
+                    <span className="text-primary">Bachata:</span> reeks van 8
+                    weken, €75. Start op maandag 18 januari in Genk en op
+                    donderdag 21 januari in Zonhoven.
+                  </li>
+                  <li>
+                    <span className="text-primary">Combinatiekorting:</span> €5
+                    korting als je bachata én salsa volgt.
+                  </li>
+                  <li>
+                    <span className="text-primary">Latino Social Dansavond:</span>{" "}
+                    elke laatste vrijdag van de maand vanaf 22:00 in Café
+                    Mimosa. Gratis toegang voor leerlingen van Salsera Cubana.
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -234,15 +290,15 @@ export default async function DanslessenPage() {
             </p>
 
             <h3 className="text-xl font-semibold font-title mb-4">
-              Extra oefenen? Herhaal je les op donderdag of zondag!
+              Extra oefenen? Herhaal je les op donderdag of vrijdag!
             </h3>
 
             <p className="mb-4 last:mb-0">
               Heb je de smaak te pakken of wil je die nieuwe draai nog even
               extra oefenen? Dat kan! Op{" "}
               <span className="text-primary">donderdag</span> en{" "}
-              <span className="text-primary">zondag</span> geven we exact
-              dezelfde les als op maandag.
+              <span className="text-primary">vrijdag</span> geven we in
+              Zonhoven exact dezelfde salsales als op maandag in Genk.
             </p>
 
             <ul className="list-disc space-y-2 pl-4 mb-4 last:mb-0">

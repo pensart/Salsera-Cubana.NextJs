@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   title: "Evenementen",
   path: "/evenementen/",
   description:
-    "Op zoek naar een Salsa party in Limburg? Ontdek de evenementenkalender van Salsera Cubana. Van maandelijkse dansavonden tot speciale workshops in Genk en Zolder. De ideale plek om Cubaanse Salsa in de praktijk te brengen!",
+    "Op zoek naar een Salsa party in Limburg? Ontdek de evenementenkalender van Salsera Cubana. Van maandelijkse dansavonden tot speciale workshops in Genk en Zonhoven. De ideale plek om Cubaanse Salsa in de praktijk te brengen!",
 });
 
 export default async function EvenementenPage() {
