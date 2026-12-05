@@ -144,7 +144,7 @@ const FRIDAY_LESSONS = (
     lessons={[
       { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
       { time: "20:00", style: "Salsa Cubana", level: "Beginners" },
-      { time: "21:00", style: "Salsa Suelta" },
+      { time: "21:00", style: "Salsa Suelta", level: "Beginners" },
     ]}
   />
 );
@@ -186,43 +186,6 @@ export default async function DanslessenPage() {
               >
                 {FRIDAY_LESSONS}
               </LocationCard>
-            </div>
-            <div className="mt-10">
-              <h2 className="text-2xl md:text-3xl text-center leading-none uppercase text-white font-title mb-6">
-                Extra info
-              </h2>
-              <div className="max-w-2xl mx-auto space-y-4">
-                <p className="text-center">
-                  Lesseizoen van{" "}
-                  <span className="text-primary">maandag 18 januari</span> tot{" "}
-                  <span className="text-primary">vrijdag 4 juni 2027</span>.
-                  Elke les duurt 1 uur, inschrijven is verplicht.
-                </p>
-                <ul className="list-disc space-y-2 pl-4">
-                  <li>
-                    <span className="text-primary">Salsa Cubana:</span> reeks
-                    van 10 weken, €90.
-                  </li>
-                  <li>
-                    <span className="text-primary">Salsa Suelta:</span> reeks
-                    van 10 weken, €85.
-                  </li>
-                  <li>
-                    <span className="text-primary">Bachata:</span> reeks van 8
-                    weken, €75. Start op maandag 18 januari in Genk en op
-                    donderdag 21 januari in Zonhoven.
-                  </li>
-                  <li>
-                    <span className="text-primary">Combinatiekorting:</span> €5
-                    korting als je bachata én salsa volgt.
-                  </li>
-                  <li>
-                    <span className="text-primary">Latino Social Dansavond:</span>{" "}
-                    elke laatste vrijdag van de maand vanaf 22:00 in Café
-                    Mimosa. Gratis toegang voor leerlingen van Salsera Cubana.
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         </div>
