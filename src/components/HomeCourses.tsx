@@ -4,19 +4,19 @@ import imgWide from "@/assets/images/home/alvaro-palacios-4WIYskwKAV0-unsplash.p
 
 const highlights = [
   {
-    label: "De Basis:",
-    title: "Ritme en Fundament",
-    body: "Salsa is meer dan alleen pasjes; het is een taal op het ritme van de muziek. We leren je de iconische Clave herkennen, zodat je altijd in de maat danst. Stap voor stap bouwen we je basispassen en eerste draaien uit tot een automatisme, zodat je met vol zelfvertrouwen op de dansvloer staat.",
+    label: "Salsa Cubana:",
+    title: "Dansen als in Havana",
+    body: "Salsa Cubana, ook wel Casino genoemd, is speels, energiek en draait om de connectie met je partner. Je leert de Clave herkennen, leiden en volgen, en bouwt stap voor stap aan figuren en draaien. Er zijn reeksen van 10 weken voor beginners en halfgevorderden, op maandag in Genk en op donderdag of vrijdag in Zonhoven.",
   },
   {
-    label: "Connectie:",
-    title: "Dansen zonder woorden",
-    body: "Salsa draait om de onzichtbare dialoog tussen partners. Je leert de kunst van het 'leiden' en 'volgen': hoe stuur je met subtiele signalen je partner over de vloer, en hoe reageer je daar als volger op? Deze connectie zorgt ervoor dat je met iedereen kunt dansen alsof je elkaar al jaren kent.",
+    label: "Salsa Suelta:",
+    title: "Solo op het ritme",
+    body: "Bij Salsa Suelta dans je zonder partner. Je werkt aan voetenwerk, ritme en styling met typisch Cubaanse pasjes en bewegingen van je hele lichaam. Zo voel je je zekerder en vrijer op de dansvloer, en dat merk je meteen wanneer je weer met een partner danst. Elke vrijdag om 21:00 in Zonhoven, in een reeks van 10 weken.",
   },
   {
-    label: "De 'Rueda':",
-    title: "Energie in de Cirkel",
-    body: "De Rueda de Casino is een energieke groepsdans waarbij alle koppels in een cirkel dezelfde figuren uitvoeren. Het is dé manier om de hele groep razendsnel te leren kennen door de constante partnerwissels. De dynamiek en het groepsgevoel in de Rueda zijn onbeschrijfelijk; lachen is gegarandeerd!",
+    label: "Bachata:",
+    title: "Zacht, ritmisch en sensueel",
+    body: "Bachata komt uit de Dominicaanse Republiek: een warme, romantische dans op een herkenbaar ritme. Je leert de basispas, de connectie met je partner en je eerste figuren. Kies voor Beginners op donderdag in Zonhoven of Beginners Plus op maandag in Genk. De reeks van 8 weken start op 18 januari in Genk en op 21 januari in Zonhoven.",
   },
 ];
 
@@ -27,8 +27,8 @@ export default function HomeCourses() {
         <div className="grid xl:grid-cols-2 gap-grid mb-10 md:mb-16">
           <div className="flex flex-col justify-between">
             <h2 className="text-3xl md:text-5xl leading-none uppercase text-primary font-title mb-3">
-              Jouw eerste stappen in de <br />
-              <span className="text-white">Cubaanse Salsa</span>
+              Kies jouw stijl: <br />
+              <span className="text-white">Salsa &amp; Bachata</span>
             </h2>
             <ButtonLink href="/danslessen">Danslessen meer info...</ButtonLink>
           </div>
@@ -37,14 +37,15 @@ export default function HomeCourses() {
               Wat kun je verwachten?
             </h3>
             <p className="mb-4 last:mb-0">
-              In deze cursus nemen we je mee naar de straten van Havana. We
-              beginnen bij het absolute begin.
+              Bij Salsera Cubana dans je met Tamara Colombat, in Genk en
+              Zonhoven. Kies voor Salsa Cubana, Salsa Suelta of Bachata, of
+              combineer ze gerust.
             </p>
             <p className="mt-auto mb-4 last:mb-0">
               Droom je ervan om soepel over de dansvloer te bewegen, maar heb je
-              nog nooit een dansschoen aangeraakt? Geen zorgen! Bij onze
-              beginnerslessen staat plezier voorop en leer je de basis van de
-              &quot;Salsa Casino&quot; op een ontspannen manier.
+              nog nooit een dansschoen aangeraakt? Geen zorgen! In onze lessen
+              staat plezier voorop en groei je stap voor stap, of je nu als
+              beginner start of al wat ervaring hebt.
             </p>
           </div>
         </div>
