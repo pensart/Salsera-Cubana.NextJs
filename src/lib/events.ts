@@ -30,12 +30,12 @@ const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coales
   dates[]{ start, end },
   location{ name, address },
   price,
-  "cover": cover{
+  "cover": select(defined(cover.asset) => cover{
     alt,
     "url": asset->url,
     "width": asset->metadata.dimensions.width,
     "height": asset->metadata.dimensions.height
-  },
+  }, null),
   description,
   registrationUrl,
   facebookUrl
