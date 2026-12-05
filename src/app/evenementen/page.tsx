@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import EventCard from "@/components/EventCard";
 import PageHeader from "@/components/PageHeader";
 import { getUpcomingEvents } from "@/lib/events";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: "Evenementen",
   path: "/evenementen/",
   description:

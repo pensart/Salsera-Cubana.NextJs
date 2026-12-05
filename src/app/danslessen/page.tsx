@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { cacheLife, cacheTag } from "next/cache";
 import { FaCalendarCheck } from "react-icons/fa6";
@@ -5,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { SANITY_CACHE_TAG, sanityClient } from "@/lib/sanity";
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: "Lessen",
   path: "/danslessen/",
   description:
