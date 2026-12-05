@@ -98,15 +98,15 @@
 /*Rich text*/
 .rte {
     h2 {
-        @apply text-xl font-bold text-white leading-tight mb-1 last:mb-0;
+        @apply text-xl font-bold text-white leading-tight not-last:mb-1;
     }
     h3 {
-        @apply text-lg font-bold text-white/80 leading-tight mb-1 last:mb-0;
+        @apply text-lg font-bold text-white/80 leading-tight not-last:mb-1;
     }
     p {
-        @apply text-white/80 leading-relaxed mb-4 last:mb-0;
+        @apply text-white/80 leading-relaxed not-last:mb-4;
     }
     ul {
-        @apply flex flex-wrap gap-x-3 mb-4 last:mb-0;
+        @apply flex flex-wrap gap-x-3 not-last:mb-4;
     }
 }
