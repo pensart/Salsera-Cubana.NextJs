@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Fallback voor de IDE: next/font zet deze variabelen op <html> en wint altijd (laag + :where = specificiteit 0) */
+@layer base {
+    :where(:root) {
+        --font-bebas-neue: "Bebas Neue";
+        --font-montserrat: "Montserrat";
+    }
+}
+
 @theme {
     --color-foreground: theme('colors.neutral.300');
     --color-background: theme('colors.neutral.900');
@@ -76,7 +84,7 @@
 }
 
 .mobile-nav-link {
-    @apply block py-3 text-white hover:text-primary transition-colors font-medium uppercase text-sm tracking-wide border-b border-neutral-800 last:border-b-0;
+    @apply block py-3 text-white hover:text-primary transition-colors font-medium uppercase text-sm tracking-wide not-last:border-b border-neutral-800;
 }
 
 .hamburger-line {
