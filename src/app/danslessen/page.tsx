@@ -234,7 +234,7 @@ export default async function DanslessenPage() {
               </span>
             </h3>
 
-            <p className="mb-4 last:mb-0">
+            <p className="not-last:mb-4">
               Bij ons staat kwaliteit en dansplezier voorop. Daarom hanteren wij
               een uniek lesconcept waarmee je de Cubaanse Salsa écht onder de
               knie krijgt, op jouw eigen tempo.
@@ -244,7 +244,7 @@ export default async function DanslessenPage() {
               Nieuwe figuren op maandag
             </h3>
 
-            <p className="mb-4 last:mb-0">
+            <p className="not-last:mb-4">
               Elke week starten we de nieuwe lescyclus op{" "}
               <span className="text-primary">maandag</span>. Tijdens deze les
               introduceren we een gloednieuw figuur of een nieuwe combinatie. We
@@ -256,7 +256,7 @@ export default async function DanslessenPage() {
               Extra oefenen? Herhaal je les op donderdag of vrijdag!
             </h3>
 
-            <p className="mb-4 last:mb-0">
+            <p className="not-last:mb-4">
               Heb je de smaak te pakken of wil je die nieuwe draai nog even
               extra oefenen? Dat kan! Op{" "}
               <span className="text-primary">donderdag</span> en{" "}
@@ -264,7 +264,7 @@ export default async function DanslessenPage() {
               Zonhoven exact dezelfde salsales als op maandag in Genk.
             </p>
 
-            <ul className="list-disc space-y-2 pl-4 mb-4 last:mb-0">
+            <ul className="list-disc space-y-2 pl-4 not-last:mb-4">
               <li>
                 <span className="text-primary">Geen verplichting:</span> Je
                 kiest zelf of je één, twee of drie keer per week komt.
@@ -280,7 +280,7 @@ export default async function DanslessenPage() {
               Eerst herhalen, dan verdiepen
             </h3>
 
-            <p className="mb-4 last:mb-0">
+            <p className="not-last:mb-4">
               We vallen niet zomaar met de deur in huis. Voordat we aan het
               nieuwe figuur van de week beginnen, herhalen we altijd kort de
               figuren van de voorgaande weken. Zo zorgen we ervoor dat de hele

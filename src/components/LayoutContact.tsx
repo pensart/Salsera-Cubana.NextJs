@@ -46,27 +46,27 @@ export default function LayoutContact() {
                     </h2>
                   </div>
                   <div className="flex flex-col lg:col-span-2 lg:px-16">
-                    <p className="mb-4 last:mb-0">
+                    <p className="not-last:mb-4">
                       Tamara is een gepassioneerde danseres afkomstig uit
                       Santiago de Cuba, waar dans en muziek een essentieel deel
                       zijn van het dagelijks leven. Al van jongs af aan is ze
                       omringd door ritme en beweging, wat haar een natuurlijke
                       en authentieke stijl heeft gegeven.
                     </p>
-                    <p className="mb-4 last:mb-0">
+                    <p className="not-last:mb-4">
                       Met jarenlange ervaring in onder andere Salsa Cubana,
                       Salsa Suelta en Rueda de Casino, deelt ze haar kennis en
                       energie met veel enthousiasme in haar lessen. Haar aanpak
                       is toegankelijk, warm en motiverend, waardoor zowel
                       beginners als gevorderden zich snel op hun gemak voelen.
                     </p>
-                    <p className="mb-4 last:mb-0">
+                    <p className="not-last:mb-4">
                       Tamara gelooft dat dans niet alleen techniek is, maar
                       vooral plezier, connectie en expressie. In haar lessen
                       staat het genieten van de muziek en het samen dansen
                       centraal.
                     </p>
-                    <p className="mb-4 last:mb-0">
+                    <p className="not-last:mb-4">
                       Met haar aanstekelijke enthousiasme en natuurlijke manier
                       van lesgeven laat Tamara je niet alleen dansen, maar écht
                       genieten. Voor je het weet, beweeg je met zelfvertrouwen
@@ -89,7 +89,7 @@ export default function LayoutContact() {
                           <h3 className="mb-2 text-lg text-primary font-medium tracking-tight">
                             {option.title}
                           </h3>
-                          <p className="my-2 text-base/6 first:mt-0 last:mb-0">
+                          <p className="not-first:mt-2 not-last:mb-2 text-base/6">
                             <a
                               href={option.href}
                               className="underline hover:text-primary transition-colors"

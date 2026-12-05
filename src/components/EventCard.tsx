@@ -30,7 +30,7 @@ function formatEventDate({ start, end }: EventDate): string {
 
 const descriptionComponents: PortableTextComponents = {
   block: {
-    normal: ({ children }) => <p className="mb-4 last:mb-0">{children}</p>,
+    normal: ({ children }) => <p className="not-last:mb-4">{children}</p>,
     h3: ({ children }) => (
       <h3 className="text-lg font-bold text-white/80 leading-tight mb-4">
         {children}
@@ -39,7 +39,7 @@ const descriptionComponents: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="flex flex-wrap gap-3 mb-4 last:mb-0">{children}</ul>
+      <ul className="flex flex-wrap gap-3 not-last:mb-4">{children}</ul>
     ),
   },
   listItem: {

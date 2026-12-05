@@ -33,15 +33,15 @@ export default function HomeCourses() {
             <ButtonLink href="/danslessen">Danslessen meer info...</ButtonLink>
           </div>
           <div className="flex flex-col rte leading-normal">
-            <h3 className="text-lg text-white mb-1 last:mb-0">
+            <h3 className="text-lg text-white not-last:mb-1">
               Wat kun je verwachten?
             </h3>
-            <p className="mb-4 last:mb-0">
+            <p className="not-last:mb-4">
               Bij Salsera Cubana dans je met Tamara Colombat, in Genk en
               Zonhoven. Kies voor Salsa Cubana, Salsa Suelta of Bachata, of
               combineer ze gerust.
             </p>
-            <p className="mt-auto mb-4 last:mb-0">
+            <p className="mt-auto not-last:mb-4">
               Droom je ervan om soepel over de dansvloer te bewegen, maar heb je
               nog nooit een dansschoen aangeraakt? Geen zorgen! In onze lessen
               staat plezier voorop en groei je stap voor stap, of je nu als
