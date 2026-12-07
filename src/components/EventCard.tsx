@@ -51,7 +51,7 @@ const descriptionComponents: PortableTextComponents = {
         href={value?.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline hover:text-primary transition-colors"
+        className="underline hover:text-primary-text transition-colors"
       >
         {children}
       </a>
@@ -144,7 +144,7 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
                       href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-neutral-400 underline hover:text-primary transition-colors"
+                      className="text-sm text-neutral-400 underline hover:text-primary-text transition-colors"
                     >
                       Google route
                     </a>

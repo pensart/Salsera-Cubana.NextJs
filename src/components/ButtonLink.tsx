@@ -23,7 +23,7 @@ export default function ButtonLink({
   const content = (
     <>
       <span className="absolute bottom-0 left-0 w-full h-0 bg-white group-hover:h-full transition-all duration-300" />
-      <span className="relative text-lg font-title">{children}</span>
+      <span className="relative text-lg font-title font-medium">{children}</span>
     </>
   );
 

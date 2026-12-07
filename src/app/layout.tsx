@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Montserrat } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import clsx from "clsx";
 import LayoutContact from "@/components/LayoutContact";
 import LayoutFooter from "@/components/LayoutFooter";
@@ -7,14 +7,15 @@ import Navigation from "@/components/Navigation";
 import { SITE_URL } from "@/lib/metadata";
 import "./globals.css";
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
+const playfairDisplay = Playfair_Display({
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-bebas-neue",
+  variable: "--font-playfair-display",
 });
 
 const montserrat = Montserrat({
-  weight: ["300", "400", "700"],
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-montserrat",
 });
@@ -38,13 +39,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={clsx(bebasNeue.variable, montserrat.variable)}>
+    <html lang="nl-BE" className={clsx(playfairDisplay.variable, montserrat.variable)}>
       <body className="font-sans flex flex-col min-h-svh bg-background text-foreground">
         <Navigation />
         {children}

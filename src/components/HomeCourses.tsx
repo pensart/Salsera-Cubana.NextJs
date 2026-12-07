@@ -26,14 +26,14 @@ export default function HomeCourses() {
       <div className="max-w-7xl py-section mx-auto">
         <div className="grid xl:grid-cols-2 gap-grid mb-10 md:mb-16">
           <div className="flex flex-col justify-between">
-            <h2 className="text-3xl md:text-5xl leading-none uppercase text-primary font-title mb-3">
+            <h2 className="text-3xl md:text-5xl leading-tight text-primary-text font-title font-medium mb-3">
               Kies jouw stijl: <br />
-              <span className="text-white">Salsa &amp; Bachata</span>
+              <span className="text-white italic font-normal">Salsa &amp; Bachata</span>
             </h2>
             <ButtonLink href="/danslessen">Danslessen meer info...</ButtonLink>
           </div>
           <div className="flex flex-col rte leading-normal">
-            <h3 className="text-lg text-white not-last:mb-1">
+            <h3 className="h2">
               Wat kun je verwachten?
             </h3>
             <p className="not-last:mb-4">
@@ -57,12 +57,12 @@ export default function HomeCourses() {
             >
               <div className="flex flex-col mb-5">
                 <div className="flex flex-col">
-                  <h2 className="text-lg text-white leading-tight mb-4">
-                    <span className="block text-primary">
+                  <h3 className="h2">
                       {highlight.label}
-                    </span>{" "}
+                    <span className="block text-white font-normal italic">
                     {highlight.title}
-                  </h2>
+                    </span>{" "}
+                  </h3>
                   <div className="prose leading-normal">
                     <p>{highlight.body}</p>
                   </div>
@@ -74,9 +74,9 @@ export default function HomeCourses() {
             <Image
               src={imgWide}
               sizes="(min-width: 1280px) 1216px, (min-width: 1024px) 50vw, 100vw"
-              alt="A description of my image."
+              alt="Jonge dansers in een smalle straat, in het midden danst een koppel salsa"
             />
-            <cite className="text-xs text-neutral-700">
+            <cite className="text-xs text-neutral-400">
               &copy; Alvaro Palacios
             </cite>
           </div>

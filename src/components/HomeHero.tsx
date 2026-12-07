@@ -73,7 +73,7 @@ export default function HomeHero() {
                   sizes="100vw"
                   preload={index === 0}
                   className="object-cover"
-                  alt="Hero Image Slide"
+                  alt="Sfeerbeeld van Salsera Cubana"
                 />
               </div>
             </div>
@@ -84,10 +84,10 @@ export default function HomeHero() {
       <div className="absolute left-0 bottom-5 md:bottom-10 w-full px-page z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-3 gap-x-10 items-end max-w-7xl mx-auto">
           <div className="relative text-white text-shadow-lg/40 font-title">
-            <h1 className="text-2xl md:text-4xl xl:text-6xl leading-none">
+            <h1 className="text-2xl md:text-4xl xl:text-6xl leading-tight font-medium">
               Salsera Cubana
             </h1>
-            <h2 className="text-xl md:text-2xl leading-none text-amber-700">
+            <h2 className="text-xl md:text-2xl leading-tight italic text-primary-text">
               Ontsteek het vuur van de Cubaanse salsa
             </h2>
           </div>
@@ -103,7 +103,7 @@ export default function HomeHero() {
                       sizes="(min-width: 1024px) 200px, 33vw"
                       loading={index < VISIBLE_THUMBS ? "eager" : "lazy"}
                       className="border border-white/10 opacity-75 transition-all"
-                      alt="Hero Image Slide"
+                      alt=""
                     />
                   </div>
                 ))}

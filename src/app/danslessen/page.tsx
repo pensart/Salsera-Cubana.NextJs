@@ -78,8 +78,8 @@ function LocationCard({
   return (
     <div className="w-full h-full space-y-px">
       <div className="bg-black text-center rounded-sm p-6">
-        <p className="text-xs uppercase mb-1">{days}</p>
-        <h3 className="text-2xl text-primary font-semibold font-title">
+        <p className="text-base font-bold uppercase tracking-wide mb-1">{days}</p>
+        <h3 className="text-2xl text-primary-text font-title font-medium">
           {name}
         </h3>
         <p>{address}</p>
@@ -88,14 +88,14 @@ function LocationCard({
             href={routeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-neutral-400 underline hover:text-primary transition-colors"
+            className="text-sm text-neutral-400 underline hover:text-primary-text transition-colors"
           >
             Google route
           </a>
         </p>
       </div>
-      <div className="flex justify-center bg-black text-sm rounded-b-sm font-mono py-3 px-6">
-        <div>{children}</div>
+      <div className="flex justify-center bg-black rounded-b-sm py-3 px-6">
+        <div className="space-y-2">{children}</div>
       </div>
     </div>
   );
@@ -106,12 +106,9 @@ type Lesson = { time: string; style: string; level?: string };
 function LessonList({ lessons }: { lessons: Lesson[] }) {
   return lessons.map(({ time, style, level }) => (
     <p key={time}>
-      {time} {style}
+      <strong className="text-white">{time}</strong> {style}
       {level && (
-        <>
-          <br />
-          <small className="text-foreground/75 uppercase">{level}</small>
-        </>
+        <span className="block text-sm text-foreground/75">{level}</span>
       )}
     </p>
   ));
@@ -159,7 +156,7 @@ export default async function DanslessenPage() {
       <main>
         <div className="px-page my-section--small">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl text-center leading-none uppercase text-white font-title mb-6">
+            <h2 className="text-2xl md:text-3xl text-center leading-tight text-white font-title font-medium mb-6">
               Dansles locaties
             </h2>
             <div className="flex flex-col md:flex-row justify-center gap-grid">
@@ -192,13 +189,13 @@ export default async function DanslessenPage() {
         </div>
         <div className="px-page my-section--small">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl text-center leading-none uppercase text-white font-title mb-6">
+            <h2 className="text-2xl md:text-3xl text-center leading-tight text-white font-title font-medium mb-6">
               Lesdata {year}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-grid">
               {Object.entries(datesByWeek).map(([weekKey, weekDates]) => (
                 <div key={weekKey}>
-                  <h3 className="text-lg font-semibold font-title border-b border-white/50 mb-2">
+                  <h3 className="text-xl font-title border-b border-white/50 mb-2">
                     Week {weekKey.split("-W")[1]}
                   </h3>
                   <div className="relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:ml-5 md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-neutral-600 before:to-transparent">
@@ -211,9 +208,7 @@ export default async function DanslessenPage() {
                             </div>
                           </div>
                           <div>
-                            <h2 className="font-title mt-1">
-                              {formatLessonDate(dateStr)}
-                            </h2>
+                            <p>{formatLessonDate(dateStr)}</p>
                           </div>
                         </div>
                       </div>
@@ -227,10 +222,10 @@ export default async function DanslessenPage() {
 
         <div className="bg-black px-page py-section">
           <div className="max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-white mb-4 flex flex-col md:flex-row md:items-center font-title">
+            <h3 className="text-2xl text-white mb-4 flex flex-col md:flex-row md:items-center font-title font-medium">
               <span className="mr-2">💃</span>
               <span className="mr-2">Haal alles uit je danslessen:</span>
-              <span className="inline-block text-primary">
+              <span className="inline-block text-primary-text">
                 Flexibiliteit &amp; Herhaling
               </span>
             </h3>
@@ -241,43 +236,43 @@ export default async function DanslessenPage() {
               knie krijgt, op jouw eigen tempo.
             </p>
 
-            <h3 className="text-xl font-semibold font-title mb-4">
+            <h3 className="text-xl font-title mb-4">
               Nieuwe figuren op maandag
             </h3>
 
             <p className="not-last:mb-4">
               Elke week starten we de nieuwe lescyclus op{" "}
-              <span className="text-primary">maandag</span>. Tijdens deze les
+              <span className="text-primary-text">maandag</span>. Tijdens deze les
               introduceren we een gloednieuw figuur of een nieuwe combinatie. We
               nemen uitgebreid de tijd om de techniek en de &apos;sabor&apos;
               van dit nieuwe figuur aan te leren.
             </p>
 
-            <h3 className="text-xl font-semibold font-title mb-4">
+            <h3 className="text-xl font-title mb-4">
               Extra oefenen? Herhaal je les op donderdag of vrijdag!
             </h3>
 
             <p className="not-last:mb-4">
               Heb je de smaak te pakken of wil je die nieuwe draai nog even
               extra oefenen? Dat kan! Op{" "}
-              <span className="text-primary">donderdag</span> en{" "}
-              <span className="text-primary">vrijdag</span> geven we in
+              <span className="text-primary-text">donderdag</span> en{" "}
+              <span className="text-primary-text">vrijdag</span> geven we in
               Zonhoven exact dezelfde salsales als op maandag in Genk.
             </p>
 
             <ul className="list-disc space-y-2 pl-4 not-last:mb-4">
               <li>
-                <span className="text-primary">Geen verplichting:</span> Je
+                <span className="text-primary-text">Geen verplichting:</span> Je
                 kiest zelf of je één, twee of drie keer per week komt.
               </li>
               <li>
-                <span className="text-primary">Geen extra kosten:</span> Je
+                <span className="text-primary-text">Geen extra kosten:</span> Je
                 betaalt per lessenreeks, dus extra herhalen is een cadeautje van
                 ons aan jou!
               </li>
             </ul>
 
-            <h3 className="text-xl font-semibold font-title mb-4">
+            <h3 className="text-xl font-title mb-4">
               Eerst herhalen, dan verdiepen
             </h3>
 

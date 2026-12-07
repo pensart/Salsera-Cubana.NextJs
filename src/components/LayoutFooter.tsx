@@ -7,7 +7,7 @@ export default async function LayoutFooter() {
   return (
     <div className="bg-black py-4 px-page">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
-        <div className="text-neutral-500">
+        <div className="text-neutral-400">
           <small>&copy; {new Date().getFullYear()} - Tamara Colombat</small>
         </div>
       </div>

@@ -41,11 +41,11 @@ export default function LayoutContact() {
                         </div>
                       </div>
                     </div>
-                    <h2 className="text-3xl md:text-5xl leading-none uppercase text-white font-title mt-8 mb-4">
+                    <h2 className="text-3xl md:text-5xl leading-tight text-white font-title font-medium mt-8 mb-4">
                       Tamara Colombat
                     </h2>
                   </div>
-                  <div className="flex flex-col lg:col-span-2 lg:px-16">
+                  <div className="flex flex-col text-white lg:col-span-2 lg:px-16">
                     <p className="not-last:mb-4">
                       Tamara is een gepassioneerde danseres afkomstig uit
                       Santiago de Cuba, waar dans en muziek een essentieel deel
@@ -86,13 +86,13 @@ export default function LayoutContact() {
                     >
                       <div className="grid grid-cols-1 rounded-xs p-2 shadow-md shadow-foreground/5">
                         <div className="rounded-xs bg-background p-5 shadow-2xl ring-1 ring-foreground/5">
-                          <h3 className="mb-2 text-lg text-primary font-medium tracking-tight">
+                          <h3 className="mb-2 text-lg text-primary-text font-medium tracking-tight">
                             {option.title}
                           </h3>
                           <p className="not-first:mt-2 not-last:mb-2 text-base/6">
                             <a
                               href={option.href}
-                              className="underline hover:text-primary transition-colors"
+                              className="underline hover:text-primary-text transition-colors"
                             >
                               {option.label}
                             </a>

@@ -3,7 +3,7 @@
 /* Fallback voor de IDE: next/font zet deze variabelen op <html> en wint altijd (laag + :where = specificiteit 0) */
 @layer base {
     :where(:root) {
-        --font-bebas-neue: "Bebas Neue";
+        --font-playfair-display: "Playfair Display";
         --font-montserrat: "Montserrat";
     }
 }
@@ -12,7 +12,9 @@
     --color-foreground: theme('colors.neutral.300');
     --color-background: theme('colors.neutral.900');
     --color-primary: theme('colors.amber.700');
-    --font-title: var(--font-bebas-neue), sans-serif;
+    /* Lichter oranje voor tekst: amber-700 haalt op de donkere achtergrond geen 4,5:1 (WCAG AA) */
+    --color-primary-text: theme('colors.amber.600');
+    --font-title: var(--font-playfair-display), Georgia, serif;
     --font-sans: var(--font-montserrat), sans-serif;
     --aspect-3x4: 3/4;
 
@@ -80,11 +82,11 @@
 
 /*Navigation*/
 .nav-link {
-    @apply text-white hover:text-primary transition-colors font-medium uppercase text-sm tracking-wide;
+    @apply text-white hover:text-primary-text transition-colors font-medium uppercase text-sm tracking-wide;
 }
 
 .mobile-nav-link {
-    @apply block py-3 text-white hover:text-primary transition-colors font-medium uppercase text-sm tracking-wide not-last:border-b border-neutral-800;
+    @apply block py-3 text-white hover:text-primary-text transition-colors font-medium uppercase text-sm tracking-wide not-last:border-b border-neutral-800;
 }
 
 .hamburger-line {
@@ -104,17 +106,27 @@
 }
 
 /*Rich text*/
-.rte {
-    h2 {
-        @apply text-xl font-bold text-white leading-tight not-last:mb-1;
-    }
-    h3 {
-        @apply text-lg font-bold text-white/80 leading-tight not-last:mb-1;
-    }
-    p {
-        @apply text-white/80 leading-relaxed not-last:mb-4;
-    }
-    ul {
-        @apply flex flex-wrap gap-x-3 not-last:mb-4;
+/* In @layer components, zodat Tailwind-klassen op dezelfde tag deze regels kunnen overschrijven */
+@layer components {
+    .rte {
+        /* Playfair is geladen in 400 en 500: zwaarder geeft nep-vet */
+        h1, .h1, h2, .h2, h3, .h3 {
+            @apply font-title font-medium;
+        }
+        .h1 {
+            @apply text-2xl text-primary-text leading-tight not-last:mb-6;
+        }
+        .h2 {
+            @apply text-xl text-primary-text not-last:mb-4;
+        }
+        .h3 {
+            @apply text-lg text-primary-text not-last:mb-1;
+        }
+        p {
+            @apply text-white/80 leading-relaxed not-last:mb-4;
+        }
+        ul {
+            @apply flex flex-wrap gap-x-3 not-last:mb-4;
+        }
     }
 }

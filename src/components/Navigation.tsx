@@ -37,7 +37,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl md:text-2xl font-title uppercase text-white hover:text-primary transition-colors"
+            className="text-xl md:text-2xl font-title font-medium text-white hover:text-primary-text transition-colors"
           >
             Salsera Cubana
           </Link>
