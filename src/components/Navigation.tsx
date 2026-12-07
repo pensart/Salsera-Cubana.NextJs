@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 
@@ -37,9 +38,17 @@ export default function Navigation() {
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl md:text-2xl font-title font-medium text-white hover:text-primary-text transition-colors"
+            className="shrink-0 transition-opacity hover:opacity-80"
           >
-            Salsera Cubana
+            <Image
+              src="/images/logos/salsera-cubana-logo-nav.svg"
+              alt="Salsera Cubana"
+              width={322}
+              height={166}
+              preload
+              unoptimized
+              className="h-11 md:h-14 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}

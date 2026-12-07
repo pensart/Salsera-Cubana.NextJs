@@ -44,7 +44,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl-BE" className={clsx(playfairDisplay.variable, montserrat.variable)}>
-      <body className="font-sans flex flex-col min-h-svh bg-background text-foreground">
+      <body
+        className="font-sans flex flex-col min-h-svh bg-background text-foreground"
+        suppressHydrationWarning
+      >
         <Navigation />
         {children}
         <LayoutContact />
