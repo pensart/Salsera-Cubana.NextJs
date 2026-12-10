@@ -38,9 +38,9 @@ export const SectionIntro = (
     return (
         <LayoutGrid cols={clsx('grid-cols-1',
             isSplit && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,40%)]',
-            isSplit && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,75ch)]'
+            isSplit && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]'
         )}
-                    gaps="gap-x-16 gap-y-5"
+                    gaps="gap-grid"
                     // With actions under the title, the copy lines up with the title instead of the buttons.
                     className={clsx(actions ? 'items-start' : 'items-end', isCentered && 'justify-items-center text-center', className)}>
             <div className={clsx('flex flex-col', isCentered && 'items-center')}>
@@ -56,7 +56,6 @@ export const SectionIntro = (
 
             {copy && (
                 <div className={clsx(
-                    'opacity-75',
                     isSplit && !actions && 'lg:pb-2',
                     isSplit && actions && kicker && 'lg:pt-9'
                 )}>

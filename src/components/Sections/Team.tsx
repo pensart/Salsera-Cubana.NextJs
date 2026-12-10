@@ -48,7 +48,7 @@ export const Team = (
 
                     {members.length > 0 && (
                         // CardTeamMember brings its own mb-6, which spaces the rows; -mb-6 takes it off the last row.
-                        <ul className="mt-10 -mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-x-5">
+                        <ul className="mt-10 -mb-6 grid grid-cols-1 gap-grid sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
                             {members.map((member) => (
                                 <li key={member.name}>
                                     <CardTeamMember {...member}

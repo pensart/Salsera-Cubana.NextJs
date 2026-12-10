@@ -39,7 +39,7 @@ export const CardTeamMember = (
                        className="opacity-85 object-cover transition-opacity duration-300 ease-in-out group-hover:opacity-100"/>
                 <div className="absolute left-0 bottom-0 w-full text-white p-6 pt-40 bg-linear-to-t from-black">
                     {/* headingLevel sets the tag (the page outline), headingVersion the size. */}
-                    <h3 className="mb-0">{name}</h3>
+                    <h3 className="h3 mb-0">{name}</h3>
                     {role && <p className="text-sm font-light opacity-85">{role}</p>}
                 </div>
             </div>
