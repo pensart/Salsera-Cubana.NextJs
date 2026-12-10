@@ -21,7 +21,7 @@ const contactOptions = [
 
 export default function LayoutContact() {
   return (
-    <div className="mt-12 md:mt-0 px-page">
+    <div className="bg-black mt-12 md:mt-0 px-page">
       <h2 className="sr-only">Contact</h2>
       <div className="my-section py-section">
         <div className="lg:py-6 xl:py-0">

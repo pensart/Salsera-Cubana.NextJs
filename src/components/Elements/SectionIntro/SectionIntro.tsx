@@ -2,7 +2,7 @@ import {ReactNode} from 'react';
 import clsx from 'clsx';
 import LayoutGrid from '@/components/Foundations/Layout/LayoutGrid';
 
-export type SectionIntro02Props = {
+export type SectionIntroProps = {
     /** Small line above the title. */
     kicker?: string;
     title: string;
@@ -11,9 +11,6 @@ export type SectionIntro02Props = {
     copy?: ReactNode;
     /** Buttons or links under the title. */
     actions?: ReactNode;
-    headingLevel?: 'h1' | 'h2' | 'h3';
-    /** Size of the title, apart from its tag: `h1` for a hero, `h2` for a section. */
-    headingVersion?: 'h1' | 'h2' | 'h3' | 'h4';
     /** `split`: the copy beside the title from `lg`, aligned to its bottom. `stacked`: the copy below. `centered`: everything centred. */
     layout?: 'split' | 'stacked' | 'centered';
     className?: string;
@@ -25,18 +22,16 @@ export type SectionIntro02Props = {
  * The title follows the heading tokens in globals.css (--color-heading, --color-heading-highlight,
  * --font-weight-heading, --tracking-heading, --leading-heading); unset, it keeps its own look.
  */
-export const SectionIntro02 = (
+export const SectionIntro = (
     {
         kicker,
         title,
         highlight,
         copy,
         actions,
-        headingLevel = 'h1',
-        headingVersion,
         layout = 'split',
         className,
-    }: SectionIntro02Props) => {
+    }: SectionIntroProps) => {
     const isSplit = layout === 'split';
     const isCentered = layout === 'centered';
 
