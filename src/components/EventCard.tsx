@@ -87,7 +87,7 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
   const { location } = event;
 
   return (
-    <div className="flex flex-col sm:flex-row items-start gap-grid even:bg-black py-12 px-8">
+    <div className="rte flex flex-col sm:flex-row items-start gap-grid even:bg-black py-12 px-8">
       <div className="hidden shrink-0 lg:flex items-center justify-center min-w-16">
         <div className="flex flex-col items-center justify-center">
           <div className="text-4xl font-bold">{day}</div>
@@ -116,11 +116,11 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
         {event.eventType && (
           <p className="text-xs uppercase mb-1">{event.eventType}</p>
         )}
-        <h2 className="text-xl font-bold text-white leading-tight mb-1">
+        <h2 className="h2">
           {event.title}
         </h2>
         {event.summary && (
-          <p className="text-lg font-bold text-white/80 leading-tight mb-4">
+          <p className="text-lg font-medium text-white/80 leading-tight mb-4">
             {event.summary}
           </p>
         )}
