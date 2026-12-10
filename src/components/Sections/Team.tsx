@@ -15,8 +15,6 @@ export type TeamProps = {
     /** Intro beside or below the title. */
     copy?: ReactNode;
     members: TeamMember[];
-    /** Level of the section title; the names on the cards sit one level below it. */
-    headingLevel?: 'h1' | 'h2';
     /** `split`: the copy beside the title from `lg`. `stacked`: the copy below. `centered`: everything centred. */
     introLayout?: SectionIntroProps['layout'];
     textAlign?: CardTeamMemberProps['textAlign'];
@@ -35,21 +33,18 @@ export const Team = (
         highlight,
         copy,
         members,
-        headingLevel = 'h2',
         introLayout = 'split',
         textAlign = 'text-left',
         rounding = 'rounded-xs',
         className,
     }: TeamProps) => {
 
-    const cardHeading = headingLevel === 'h1' ? 'h2' : 'h3';
-
     return (
         <section className={clsx('rte bg-black', className)}>
             <LayoutOuterGrid className="pb-12 md:pb-20 xl:pb-32">
                 <div className="col-start-2">
                     <SectionIntro kicker={kicker} title={title} highlight={highlight} copy={copy}
-                                    headingLevel={headingLevel} layout={introLayout}/>
+                                  layout={introLayout}/>
 
                     {members.length > 0 && (
                         // CardTeamMember brings its own mb-6, which spaces the rows; -mb-6 takes it off the last row.
@@ -57,7 +52,6 @@ export const Team = (
                             {members.map((member) => (
                                 <li key={member.name}>
                                     <CardTeamMember {...member}
-                                            headingLevel={cardHeading}
                                             textAlign={textAlign}
                                             rounding={rounding}
                                             sizes="(min-width: 1280px) 330px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"/>
