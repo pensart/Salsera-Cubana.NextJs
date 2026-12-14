@@ -23,7 +23,7 @@ export default function LayoutContact() {
   return (
     <div className="mt-12 md:mt-0">
       <h2 className="sr-only">Contact</h2>
-      <div className="my-section py-section">
+      <div className="mt-section pt-section">
         <div className="lg:py-6 xl:py-0">
           <div className="relative rounded-xs bg-linear-115 from-primary from-20% via-primary/60 via-60% to-primary/30 sm:bg-linear-145">
             <div className="relative py-6 px-page">
@@ -42,7 +42,7 @@ export default function LayoutContact() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col text-white/75 lg:col-span-2 lg:px-16">
+                  <div className="flex flex-col text-white/75 lg:col-span-2 pt-10 lg:pt-0 lg:px-16">
                       <h2 className="text-2xl md:text-4xl leading-tight text-white font-title font-medium mb-4">
                           Tamara Colombat
                       </h2>
