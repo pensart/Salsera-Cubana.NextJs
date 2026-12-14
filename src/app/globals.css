@@ -9,7 +9,7 @@
 }
 
 @theme {
-    --color-foreground: theme('colors.neutral.300');
+    --color-foreground: theme('colors.neutral.400');
     --color-background: theme('colors.neutral.900');
     --color-primary: theme('colors.amber.700');
     /* Lichter oranje voor tekst: amber-700 haalt op de donkere achtergrond geen 4,5:1 (WCAG AA) */
@@ -126,7 +126,7 @@
             @apply text-xl md:text-2xl text-primary-text not-last:mb-1;
         }
         p {
-            @apply text-white/80 leading-relaxed not-last:mb-4;
+            @apply leading-relaxed not-last:mb-4;
         }
         ul {
             @apply flex flex-wrap gap-x-3 not-last:mb-4;

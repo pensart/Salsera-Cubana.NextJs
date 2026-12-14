@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { cacheLife, cacheTag } from "next/cache";
-import { FaCalendarCheck } from "react-icons/fa6";
+import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { SANITY_CACHE_TAG, sanityClient } from "@/lib/sanity";
+import {
+  DanceClassDates,
+  type DanceClassDatesMonthProps,
+} from "@/components/Sections/DanceClassDates";
 
 export const metadata: Metadata = pageMetadata({
   title: "Lessen",
   path: "/danslessen/",
   description:
     "Salsa Cubana, Salsa Suelta en Bachata danslessen in Genk en Zonhoven voor beginners en halfgevorderden. Lessen op maandag in Genk, op donderdag en vrijdag in Zonhoven. Herhaal gratis je les op meerdere dagen. Ontdek onze unieke lesmethode met nieuwe figuren en uitgebreide herhaling.",
-});
-
-const dateFormatter = new Intl.DateTimeFormat("nl-BE", {
-  weekday: "short",
-  day: "numeric",
-  month: "long",
 });
 
 function getWeekNumber(date: Date): number {
@@ -43,248 +40,218 @@ async function getLessonSchedule() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+  const upcomingDates: string[] = [];
   const datesByWeek: Record<string, string[]> = {};
   for (const dateStr of [...new Set(lessonDates)].sort()) {
     const date = new Date(dateStr);
     if (date < today) continue;
+    upcomingDates.push(dateStr);
 
     const weekKey = `${date.getFullYear()}-W${getWeekNumber(date)}`;
     (datesByWeek[weekKey] ??= []).push(dateStr);
   }
 
-  return { year: today.getFullYear(), datesByWeek };
-}
-
-function formatLessonDate(dateStr: string): string {
-  const formatted = dateFormatter.format(new Date(dateStr));
-  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
-}
-
-type LocationCardProps = {
-  days: string;
-  name: string;
-  address: string;
-  routeUrl: string;
-  children: ReactNode;
-};
-
-function LocationCard({
-  days,
-  name,
-  address,
-  routeUrl,
-  children,
-}: LocationCardProps) {
-  return (
-    <div className="w-full h-full space-y-px">
-      <div className="bg-black text-center rounded-sm p-6">
-        <p className="text-base font-bold uppercase tracking-wide mb-1">{days}</p>
-        <h3 className="text-2xl text-primary-text font-title font-medium">
-          {name}
-        </h3>
-        <p>{address}</p>
-        <p>
-          <a
-            href={routeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-neutral-400 underline hover:text-primary-text transition-colors"
-          >
-            Google route
-          </a>
-        </p>
-      </div>
-      <div className="flex justify-center bg-black rounded-b-sm py-3 px-6">
-        <div className="space-y-2">{children}</div>
-      </div>
-    </div>
-  );
+  return { year: today.getFullYear(), datesByWeek, upcomingDates };
 }
 
 type Lesson = { time: string; style: string; level?: string };
 
-function LessonList({ lessons }: { lessons: Lesson[] }) {
-  return lessons.map(({ time, style, level }) => (
-    <p key={time}>
-      <strong className="text-white">{time}</strong> {style}
-      {level && (
-        <span className="block text-sm text-foreground/75">{level}</span>
-      )}
-    </p>
-  ));
-}
-
 const MIMOSA_ROUTE_URL =
   "https://www.google.com/maps/dir/?api=1&destination=Molenweg+163+Zonhoven+Belgium";
 
-const MONDAY_LESSONS = (
-  <LessonList
-    lessons={[
-      { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-      { time: "20:00", style: "Bachata", level: "Beginners Plus" },
-      { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
-    ]}
-  />
-);
+const GENK_ROUTE_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=Noordlaan+111+Genk+Belgium";
 
-const THURSDAY_LESSONS = (
-  <LessonList
-    lessons={[
-      { time: "19:00", style: "Bachata", level: "Beginners" },
-      { time: "20:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-      { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
-    ]}
-  />
-);
+const MONDAY: Lesson[] = [
+  { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+  { time: "20:00", style: "Bachata", level: "Beginners Plus" },
+  { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
+];
 
-const FRIDAY_LESSONS = (
-  <LessonList
-    lessons={[
-      { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-      { time: "20:00", style: "Salsa Cubana", level: "Beginners" },
-      { time: "21:00", style: "Salsa Suelta", level: "Beginners" },
-    ]}
-  />
+const THURSDAY: Lesson[] = [
+  { time: "19:00", style: "Bachata", level: "Beginners" },
+  { time: "20:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+  { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
+];
+
+const FRIDAY: Lesson[] = [
+  { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
+  { time: "20:00", style: "Salsa Cubana", level: "Beginners" },
+  { time: "21:00", style: "Salsa Suelta", level: "Beginners" },
+];
+
+/** Location and lessons per weekday (0 = Sunday … 6 = Saturday). */
+const LESSONS_BY_WEEKDAY: Record<
+  number,
+  { title: string; address: string; lessons: Lesson[]; routeUrl: string }
+> = {
+  1: {
+    title: "Casa Papá Giovanni",
+    address: "Noordlaan 111, Genk",
+    lessons: MONDAY,
+    routeUrl: GENK_ROUTE_URL,
+  },
+  4: {
+    title: "Café Mimosa",
+    address: "Molenweg 163, Zonhoven",
+    lessons: THURSDAY,
+    routeUrl: MIMOSA_ROUTE_URL,
+  },
+  5: {
+    title: "Café Mimosa",
+    address: "Molenweg 163, Zonhoven",
+    lessons: FRIDAY,
+    routeUrl: MIMOSA_ROUTE_URL,
+  },
+};
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const weekdayFormatter = new Intl.DateTimeFormat("nl-BE", { weekday: "long" });
+const monthTitleFormatter = new Intl.DateTimeFormat("nl-BE", {
+  month: "long",
+  year: "numeric",
+});
+const shortMonthFormatter = new Intl.DateTimeFormat("nl-BE", { month: "short" });
+
+/** Groups "YYYY-MM-DD" dates per month into DanceClassDates props. */
+function groupDatesByMonth(dates: string[]): DanceClassDatesMonthProps[] {
+  const months = new Map<string, DanceClassDatesMonthProps>();
+
+  for (const dateStr of dates) {
+    const [year, month, day] = dateStr.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    const info = LESSONS_BY_WEEKDAY[date.getDay()];
+    const monthKey = dateStr.slice(0, 7);
+
+    let group = months.get(monthKey);
+    if (!group) {
+      group = { title: capitalize(monthTitleFormatter.format(date)), items: [] };
+      months.set(monthKey, group);
+    }
+
+    group.items.push({
+      id: dateStr,
+      title: info?.title ?? "Dansles",
+      lessons: info?.lessons ?? [],
+      date: {
+        day,
+        weekday: weekdayFormatter.format(date),
+        month: capitalize(
+          shortMonthFormatter.format(date).replace(".", "").slice(0, 3),
+        ),
+        year,
+      },
+      address: info?.address,
+      routeUrl: info?.routeUrl,
+    });
+  }
+
+  return [...months.values()];
+}
+
+/** Our teaching concept, shown beside the lesson dates. */
+const LESSON_CONCEPT = (
+  <>
+    <h3 className="text-2xl text-white mb-4 flex flex-col font-title font-medium">
+      <span className="mr-2">Haal alles uit je danslessen:</span>
+      <span className="inline-block text-primary-text">
+        Flexibiliteit &amp; Herhaling
+      </span>
+    </h3>
+
+    <p className="not-last:mb-4">
+      Bij ons staat kwaliteit en dansplezier voorop. Daarom hanteren wij
+      een uniek lesconcept waarmee je de Cubaanse Salsa écht onder de
+      knie krijgt, op jouw eigen tempo.
+    </p>
+
+    <h3 className="text-xl font-title mb-4">
+      Nieuwe figuren op maandag
+    </h3>
+
+    <p className="not-last:mb-4">
+      Elke week starten we de nieuwe lescyclus op{" "}
+      <span className="text-primary-text">maandag</span>. Tijdens deze les
+      introduceren we een gloednieuw figuur of een nieuwe combinatie. We
+      nemen uitgebreid de tijd om de techniek en de &apos;sabor&apos;
+      van dit nieuwe figuur aan te leren.
+    </p>
+
+    <h3 className="text-xl font-title mb-4">
+      Extra oefenen? Herhaal je les op donderdag of vrijdag!
+    </h3>
+
+    <p className="not-last:mb-4">
+      Heb je de smaak te pakken of wil je die nieuwe draai nog even
+      extra oefenen? Dat kan! Op{" "}
+      <span className="text-primary-text">donderdag</span> en{" "}
+      <span className="text-primary-text">vrijdag</span> geven we in
+      Zonhoven exact dezelfde salsales als op maandag in Genk.
+    </p>
+
+    <ul className="list-disc space-y-2 pl-4 not-last:mb-4">
+      <li>
+        <span className="text-primary-text">Geen verplichting:</span> Je
+        kiest zelf of je één, twee of drie keer per week komt.
+      </li>
+      <li>
+        <span className="text-primary-text">Geen extra kosten:</span> Je
+        betaalt per lessenreeks, dus extra herhalen is een cadeautje van
+        ons aan jou!
+      </li>
+    </ul>
+
+    <h3 className="text-xl font-title mb-4">
+      Eerst herhalen, dan verdiepen
+    </h3>
+
+    <p className="not-last:mb-4">
+      We vallen niet zomaar met de deur in huis. Voordat we aan het
+      nieuwe figuur van de week beginnen, herhalen we altijd kort de
+      figuren van de voorgaande weken. Zo zorgen we ervoor dat de hele
+      reeks fris in je geheugen blijft en je met een zelfverzekerd
+      gevoel de dansvloer op gaat.
+    </p>
+  </>
 );
 
 export default async function DanslessenPage() {
-  const { year, datesByWeek } = await getLessonSchedule();
+  const { upcomingDates } = await getLessonSchedule();
 
   return (
     <>
       <PageHeader title="Danslessen" />
       <main>
-        <div className="px-page my-section--small">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl text-center leading-tight text-white font-title font-medium mb-6">
-              Dansles locaties
-            </h2>
-            <div className="flex flex-col md:flex-row justify-center gap-grid">
-              <LocationCard
-                days="Maandag · Genk"
-                name="Casa Papá Giovanni"
-                address="Noordlaan 111, Genk"
-                routeUrl="https://www.google.com/maps/dir/?api=1&destination=Noordlaan+111+Genk+Belgium"
-              >
-                {MONDAY_LESSONS}
-              </LocationCard>
-              <LocationCard
-                days="Donderdag · Zonhoven"
-                name="Café Mimosa"
-                address="Molenweg 163, Zonhoven"
-                routeUrl={MIMOSA_ROUTE_URL}
-              >
-                {THURSDAY_LESSONS}
-              </LocationCard>
-              <LocationCard
-                days="Vrijdag · Zonhoven"
-                name="Café Mimosa"
-                address="Molenweg 163, Zonhoven"
-                routeUrl={MIMOSA_ROUTE_URL}
-              >
-                {FRIDAY_LESSONS}
-              </LocationCard>
-            </div>
-          </div>
-        </div>
-        <div className="px-page my-section--small">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl text-center leading-tight text-white font-title font-medium mb-6">
-              Lesdata {year}
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-grid">
-              {Object.entries(datesByWeek).map(([weekKey, weekDates]) => (
-                <div key={weekKey}>
-                  <h3 className="text-xl font-title border-b border-white/50 mb-2">
-                    Week {weekKey.split("-W")[1]}
-                  </h3>
-                  <div className="relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:ml-5 md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-neutral-600 before:to-transparent">
-                    {weekDates.map((dateStr) => (
-                      <div key={dateStr} className="relative">
-                        <div className="flex items-center space-x-2">
-                          <div className="flex items-center md:space-x-reverse">
-                            <div className="flex items-center justify-center bg-background w-10 h-10 rounded-full md:order-1">
-                              <FaCalendarCheck className="text-primary" />
-                            </div>
-                          </div>
-                          <div>
-                            <p>{formatLessonDate(dateStr)}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-black px-page py-section">
-          <div className="max-w-2xl mx-auto">
-            <h3 className="text-2xl text-white mb-4 flex flex-col md:flex-row md:items-center font-title font-medium">
-              <span className="mr-2">💃</span>
-              <span className="mr-2">Haal alles uit je danslessen:</span>
-              <span className="inline-block text-primary-text">
-                Flexibiliteit &amp; Herhaling
-              </span>
-            </h3>
-
-            <p className="not-last:mb-4">
-              Bij ons staat kwaliteit en dansplezier voorop. Daarom hanteren wij
-              een uniek lesconcept waarmee je de Cubaanse Salsa écht onder de
-              knie krijgt, op jouw eigen tempo.
-            </p>
-
-            <h3 className="text-xl font-title mb-4">
-              Nieuwe figuren op maandag
-            </h3>
-
-            <p className="not-last:mb-4">
-              Elke week starten we de nieuwe lescyclus op{" "}
-              <span className="text-primary-text">maandag</span>. Tijdens deze les
-              introduceren we een gloednieuw figuur of een nieuwe combinatie. We
-              nemen uitgebreid de tijd om de techniek en de &apos;sabor&apos;
-              van dit nieuwe figuur aan te leren.
-            </p>
-
-            <h3 className="text-xl font-title mb-4">
-              Extra oefenen? Herhaal je les op donderdag of vrijdag!
-            </h3>
-
-            <p className="not-last:mb-4">
-              Heb je de smaak te pakken of wil je die nieuwe draai nog even
-              extra oefenen? Dat kan! Op{" "}
-              <span className="text-primary-text">donderdag</span> en{" "}
-              <span className="text-primary-text">vrijdag</span> geven we in
-              Zonhoven exact dezelfde salsales als op maandag in Genk.
-            </p>
-
-            <ul className="list-disc space-y-2 pl-4 not-last:mb-4">
-              <li>
-                <span className="text-primary-text">Geen verplichting:</span> Je
-                kiest zelf of je één, twee of drie keer per week komt.
-              </li>
-              <li>
-                <span className="text-primary-text">Geen extra kosten:</span> Je
-                betaalt per lessenreeks, dus extra herhalen is een cadeautje van
-                ons aan jou!
-              </li>
-            </ul>
-
-            <h3 className="text-xl font-title mb-4">
-              Eerst herhalen, dan verdiepen
-            </h3>
-
-            <p className="not-last:mb-4">
-              We vallen niet zomaar met de deur in huis. Voordat we aan het
-              nieuwe figuur van de week beginnen, herhalen we altijd kort de
-              figuren van de voorgaande weken. Zo zorgen we ervoor dat de hele
-              reeks fris in je geheugen blijft en je met een zelfverzekerd
-              gevoel de dansvloer op gaat.
-            </p>
-          </div>
-        </div>
+        <DanceClassDates
+          intro={{
+            kicker: "Lesdagen",
+            title: "Lesdagen",
+            highlight: "Wanneer dansen we?",
+            copy: (
+              <>
+                <p>
+                  Hieronder vind je alle komende lesdagen, per maand. Op maandag
+                  dansen we in Genk, op donderdag en vrijdag in Zonhoven. Kies
+                  zelf hoe vaak je komt: je les herhalen kost niets extra.
+                </p>
+                <p>
+                  Elke laatste vrijdag van de maand begint de avond met een{" "}
+                  <span className="text-primary-text">social</span>: gewoon
+                  vrij dansen, gratis inkom voor onze leerlingen. Zin in meer? Bekijk ook onze{" "}
+                  <Link
+                    href="/evenementen/"
+                    className="underline hover:text-primary-text transition-colors"
+                  >
+                    evenementen
+                  </Link>
+                  .
+                </p>
+              </>
+            ),
+          }}
+          months={groupDatesByMonth(upcomingDates)}
+          aside={LESSON_CONCEPT}
+        />
       </main>
     </>
   );

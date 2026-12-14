@@ -21,12 +21,12 @@ const contactOptions = [
 
 export default function LayoutContact() {
   return (
-    <div className="bg-black mt-12 md:mt-0 px-page">
+    <div className="mt-12 md:mt-0">
       <h2 className="sr-only">Contact</h2>
       <div className="my-section py-section">
         <div className="lg:py-6 xl:py-0">
-          <div className="relative rounded-xs bg-linear-115 from-primary from-20% via-primary/60 via-60% to-primary/30 sm:bg-linear-145 max-w-7xl mx-auto">
-            <div className="relative p-6 lg:p-8">
+          <div className="relative rounded-xs bg-linear-115 from-primary from-20% via-primary/60 via-60% to-primary/30 sm:bg-linear-145">
+            <div className="relative py-6 px-page">
               <div className="mx-auto max-w-2xl lg:max-w-5xl">
                 <div className="grid grid-cols-1 lg:grid-cols-[384px_1fr_1fr]">
                   <div className="-mt-16">
@@ -41,11 +41,11 @@ export default function LayoutContact() {
                         </div>
                       </div>
                     </div>
-                    <h2 className="text-3xl md:text-5xl leading-tight text-white font-title font-medium mt-8 mb-4">
-                      Tamara Colombat
-                    </h2>
                   </div>
-                  <div className="flex flex-col text-white lg:col-span-2 lg:px-16">
+                  <div className="flex flex-col text-white/75 lg:col-span-2 lg:px-16">
+                      <h2 className="text-2xl md:text-4xl leading-tight text-white font-title font-medium mb-4">
+                          Tamara Colombat
+                      </h2>
                     <p className="not-last:mb-4">
                       Tamara is een gepassioneerde danseres afkomstig uit
                       Santiago de Cuba, waar dans en muziek een essentieel deel
