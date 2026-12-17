@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import EventCard from "@/components/EventCard";
 import PageHeader from "@/components/PageHeader";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
+import { eventsJsonLd, jsonLdString } from "@/lib/eventJsonLd";
 import { getUpcomingEvents, type SiteEvent } from "@/lib/events";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -34,6 +35,12 @@ export default async function EvenementenPage() {
 
   return (
     <>
+      {events.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(eventsJsonLd(events)) }}
+        />
+      )}
       <PageHeader title="Evenementen" />
       <main>
         <LayoutOuterGrid className="my-section--small">

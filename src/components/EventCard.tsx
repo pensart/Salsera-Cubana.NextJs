@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { FaCalendarDays, FaLocationDot, FaTicket } from "react-icons/fa6";
 import { Button } from "@/components/Elements/Button/Button";
-import type { EventDate, SiteEvent } from "@/lib/events";
+import { eventAnchor, type EventDate, type SiteEvent } from "@/lib/events";
 
 const dateTimeFormat = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("nl-BE", { ...options, timeZone: "Europe/Brussels" });
@@ -89,9 +89,6 @@ function EventDetail({ icon: Icon, label, children }: EventDetailProps) {
     </div>
   );
 }
-
-/** Id of an event's card on /evenementen/, so other pages can link straight to it. */
-export const eventAnchor = (id: string) => `event-${id}`;
 
 type EventCardProps = {
   event: SiteEvent;

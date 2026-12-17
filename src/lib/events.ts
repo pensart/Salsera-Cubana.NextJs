@@ -41,6 +41,9 @@ const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coales
   facebookUrl
 }`;
 
+/** Id of an event's card on /evenementen/, so other pages can link straight to it. */
+export const eventAnchor = (id: string) => `event-${id}`;
+
 const timeOf = (value: string) => new Date(value).getTime();
 
 /** Events that still have a date to come, with the next one first. */

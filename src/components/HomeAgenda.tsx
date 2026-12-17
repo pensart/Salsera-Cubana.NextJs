@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
-import { eventAnchor } from "@/components/EventCard";
-import { getUpcomingEvents } from "@/lib/events";
+import { eventAnchor, getUpcomingEvents } from "@/lib/events";
 import { getLessonSchedule, lessonDayOf } from "@/lib/lessons";
 
 /** How many lesson days and events each column shows at most. */
