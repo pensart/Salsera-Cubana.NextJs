@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import { getLessonSchedule, lessonDayOf } from "@/lib/lessons";
+import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
+import Faq from "@/components/Sections/Faq";
+import TrialLesson from "@/components/Sections/TrialLesson";
+import { getLessonSchedule } from "@/lib/lessons";
+import { getFaq } from "@/lib/faq";
 import { pageMetadata } from "@/lib/metadata";
-import {
-  DanceClassDates,
-  type DanceClassDatesMonthProps,
-} from "@/components/Sections/DanceClassDates";
+import { DanceClassDates } from "@/components/Sections/DanceClassDates";
+import { groupDatesByMonth } from "./lessonMonths";
 
 export const metadata: Metadata = pageMetadata({
   title: "Lessen",
@@ -14,50 +16,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Salsa Cubana, Salsa Suelta en Bachata danslessen in Genk en Zonhoven voor beginners en halfgevorderden. Lessen op maandag in Genk, op donderdag en vrijdag in Zonhoven. Herhaal gratis je les op meerdere dagen. Ontdek onze unieke lesmethode met nieuwe figuren en uitgebreide herhaling.",
 });
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const weekdayFormatter = new Intl.DateTimeFormat("nl-BE", { weekday: "long" });
-const monthTitleFormatter = new Intl.DateTimeFormat("nl-BE", {
-  month: "long",
-  year: "numeric",
-});
-const shortMonthFormatter = new Intl.DateTimeFormat("nl-BE", { month: "short" });
-
-/** Groups "YYYY-MM-DD" dates per month into DanceClassDates props. */
-function groupDatesByMonth(dates: string[]): DanceClassDatesMonthProps[] {
-  const months = new Map<string, DanceClassDatesMonthProps>();
-
-  for (const dateStr of dates) {
-    const [year, month, day] = dateStr.split("-").map(Number);
-    const date = new Date(year, month - 1, day);
-    const info = lessonDayOf(dateStr);
-    const monthKey = dateStr.slice(0, 7);
-
-    let group = months.get(monthKey);
-    if (!group) {
-      group = { title: capitalize(monthTitleFormatter.format(date)), items: [] };
-      months.set(monthKey, group);
-    }
-
-    group.items.push({
-      id: dateStr,
-      title: info?.title ?? "Dansles",
-      lessons: info?.lessons ?? [],
-      date: {
-        day,
-        weekday: weekdayFormatter.format(date),
-        month: capitalize(
-          shortMonthFormatter.format(date).replace(".", "").slice(0, 3),
-        ),
-        year,
-      },
-      address: info?.address,
-      routeUrl: info?.routeUrl,
-    });
-  }
-
-  return [...months.values()];
-}
 
 /** Our teaching concept, shown beside the lesson dates. */
 const LESSON_CONCEPT = (
@@ -126,12 +84,15 @@ const LESSON_CONCEPT = (
 );
 
 export default async function DanslessenPage() {
-  const { upcomingDates } = await getLessonSchedule();
+  const [{ upcomingDates }, faq] = await Promise.all([getLessonSchedule(), getFaq()]);
 
   return (
     <>
       <PageHeader title="Danslessen" />
       <main>
+        <LayoutOuterGrid className="mt-section">
+          <TrialLesson className="col-start-2" />
+        </LayoutOuterGrid>
         <DanceClassDates
           intro={{
             kicker: "Lesdagen",
@@ -141,7 +102,15 @@ export default async function DanslessenPage() {
               <>
                 <p>
                   Hieronder vind je alle komende lesdagen, per maand. Op maandag
-                  dansen we in Genk, op donderdag en vrijdag in Zonhoven. Kies
+                  dansen we in{" "}
+                  <Link href="/danslessen/genk/" className="underline hover:text-primary-text transition-colors">
+                    Genk
+                  </Link>
+                  , op donderdag en vrijdag in{" "}
+                  <Link href="/danslessen/zonhoven/" className="underline hover:text-primary-text transition-colors">
+                    Zonhoven
+                  </Link>
+                  . Kies
                   zelf hoe vaak je komt: je les herhalen kost niets extra.
                 </p>
                 <p>
@@ -162,6 +131,7 @@ export default async function DanslessenPage() {
           months={groupDatesByMonth(upcomingDates)}
           aside={LESSON_CONCEPT}
         />
+        <Faq items={faq} />
       </main>
     </>
   );

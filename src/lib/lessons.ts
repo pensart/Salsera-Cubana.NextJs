@@ -41,12 +41,6 @@ export async function getLessonSchedule() {
 
 export type Lesson = { time: string; style: string; level?: string };
 
-const MIMOSA_ROUTE_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Molenweg+163+Zonhoven+Belgium";
-
-const GENK_ROUTE_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Noordlaan+111+Genk+Belgium";
-
 const MONDAY: Lesson[] = [
   { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
   { time: "20:00", style: "Bachata", level: "Beginners Plus" },
@@ -65,30 +59,82 @@ const FRIDAY: Lesson[] = [
   { time: "21:00", style: "Salsa Suelta", level: "Beginners" },
 ];
 
+export type LessonLocation = {
+  /** Part of the URL: /danslessen/genk/. */
+  slug: "genk" | "zonhoven";
+  name: string;
+  street: string;
+  postalCode: string;
+  town: string;
+  routeUrl: string;
+  /** Lesson days here, by weekday (0 = Sunday … 6 = Saturday). */
+  days: { weekday: number; name: string; lessons: Lesson[] }[];
+  /** Practical notes, shown on the location page. */
+  notes: string[];
+};
+
+const routeUrl = (street: string, town: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${street} ${town} Belgium`)}`;
+
+export const LOCATIONS: LessonLocation[] = [
+  {
+    slug: "genk",
+    name: "Casa Papá Giovanni",
+    street: "Noordlaan 111",
+    postalCode: "3600",
+    town: "Genk",
+    routeUrl: routeUrl("Noordlaan 111", "Genk"),
+    days: [{ weekday: 1, name: "Maandag", lessons: MONDAY }],
+    notes: [
+      "Op maandag starten we de nieuwe lescyclus: hier leer je het nieuwe figuur van de week.",
+    ],
+  },
+  {
+    slug: "zonhoven",
+    name: "Café Mimosa",
+    street: "Molenweg 163",
+    postalCode: "3520",
+    town: "Zonhoven",
+    routeUrl: routeUrl("Molenweg 163", "Zonhoven"),
+    days: [
+      { weekday: 4, name: "Donderdag", lessons: THURSDAY },
+      { weekday: 5, name: "Vrijdag", lessons: FRIDAY },
+    ],
+    notes: [
+      "Op donderdag en vrijdag herhalen we de salsales van maandag, zonder extra kosten.",
+      "Elke laatste vrijdag van de maand volgt na de lessen een Latino social.",
+      "Ruime gratis parking.",
+    ],
+  },
+];
+
+export const locationBySlug = (slug: string) =>
+  LOCATIONS.find((location) => location.slug === slug);
+
 /** Location and lessons per weekday (0 = Sunday … 6 = Saturday). */
 const LESSONS_BY_WEEKDAY: Record<
   number,
-  { title: string; address: string; lessons: Lesson[]; routeUrl: string }
-> = {
-  1: {
-    title: "Casa Papá Giovanni",
-    address: "Noordlaan 111, Genk",
-    lessons: MONDAY,
-    routeUrl: GENK_ROUTE_URL,
-  },
-  4: {
-    title: "Café Mimosa",
-    address: "Molenweg 163, Zonhoven",
-    lessons: THURSDAY,
-    routeUrl: MIMOSA_ROUTE_URL,
-  },
-  5: {
-    title: "Café Mimosa",
-    address: "Molenweg 163, Zonhoven",
-    lessons: FRIDAY,
-    routeUrl: MIMOSA_ROUTE_URL,
-  },
-};
+  {
+    title: string;
+    address: string;
+    lessons: Lesson[];
+    routeUrl: string;
+    location: LessonLocation;
+  }
+> = Object.fromEntries(
+  LOCATIONS.flatMap((location) =>
+    location.days.map((day) => [
+      day.weekday,
+      {
+        title: location.name,
+        address: `${location.street}, ${location.town}`,
+        lessons: day.lessons,
+        routeUrl: location.routeUrl,
+        location,
+      },
+    ]),
+  ),
+);
 
 export type LessonDay = (typeof LESSONS_BY_WEEKDAY)[number];
 

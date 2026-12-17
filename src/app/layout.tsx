@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Playfair_Display } from "next/font/google";
 import clsx from "clsx";
+import JsonLd from "@/components/Foundations/Seo/JsonLd";
 import LayoutContact from "@/components/LayoutContact";
 import LayoutFooter from "@/components/LayoutFooter";
 import Navigation from "@/components/Navigation";
 import { SITE_URL } from "@/lib/metadata";
+import { schoolJsonLd } from "@/lib/schoolJsonLd";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="font-sans flex flex-col min-h-svh bg-background text-foreground"
         suppressHydrationWarning
       >
+        <JsonLd data={schoolJsonLd()} />
         <Navigation />
         {children}
         <LayoutContact />

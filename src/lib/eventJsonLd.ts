@@ -1,11 +1,11 @@
 import { toPlainText } from "@portabletext/react";
-import { eventAnchor, type SiteEvent } from "@/lib/events";
+import { eventPath, type SiteEvent } from "@/lib/events";
 import { OG_IMAGE, SITE_URL } from "@/lib/metadata";
-
-const EVENTS_PATH = "/evenementen/";
+import { SCHOOL_ID } from "@/lib/schoolJsonLd";
 
 const ORGANIZER = {
   "@type": "DanceSchool",
+  "@id": SCHOOL_ID,
   name: "Salsera Cubana",
   url: SITE_URL,
 } as const;
@@ -57,7 +57,7 @@ export function eventsJsonLd(events: SiteEvent[]) {
     const address = event.location?.address;
     if (!address) return [];
 
-    const url = new URL(`${EVENTS_PATH}#${eventAnchor(event._id)}`, SITE_URL).href;
+    const url = new URL(eventPath(event), SITE_URL).href;
     const description =
       [event.summary, event.description && toPlainText(event.description)]
         .filter(Boolean)
@@ -86,7 +86,3 @@ export function eventsJsonLd(events: SiteEvent[]) {
     }));
   });
 }
-
-/** JSON for a <script type="application/ld+json">, safe against a closing </script> in the text. */
-export const jsonLdString = (data: unknown) =>
-  JSON.stringify(data).replace(/</g, "\\u003c");

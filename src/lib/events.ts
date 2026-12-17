@@ -10,6 +10,8 @@ export type EventDate = {
 export type SiteEvent = {
   _id: string;
   title: string;
+  /** The event's web address, set in the Studio. Older events may still lack one. */
+  slug: string | null;
   eventType: string | null;
   summary: string | null;
   /** Only the dates still to come, soonest first. Always holds at least one. */
@@ -29,6 +31,7 @@ export type SiteEvent = {
 const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coalesce(end, start)) >= dateTime($now)]) > 0]{
   _id,
   title,
+  "slug": slug.current,
   eventType,
   summary,
   dates[]{ start, end },
@@ -60,6 +63,19 @@ export function formatPrice({ priceAmount, cashOnly, price }: SiteEvent): string
   return cashOnly ? `${amount} · enkel contant` : amount;
 }
 
+/** The part of the event's own URL: its slug, or its id while it has none. */
+export const eventSlug = (event: Pick<SiteEvent, "_id" | "slug">) => event.slug ?? event._id;
+
+/** The event's own page. */
+export const eventPath = (event: Pick<SiteEvent, "_id" | "slug">) =>
+  `/evenementen/${eventSlug(event)}/`;
+
+/** An upcoming event by its slug (or id). Past events are gone, like on the list. */
+export async function getUpcomingEvent(slug: string) {
+  const events = await getUpcomingEvents();
+  return events.find((event) => eventSlug(event) === slug) ?? null;
+}
+
 /** Id of an event's card on /evenementen/, so other pages can link straight to it. */
 export const eventAnchor = (id: string) => `event-${id}`;
 
@@ -79,6 +95,8 @@ export async function getUpcomingEvents(): Promise<SiteEvent[]> {
   return events
     .map((event) => ({
       ...event,
+      // Titles in the Studio sometimes keep a space around an emoji.
+      title: event.title.replace(/\s+/g, " ").trim(),
       dates: event.dates
         .filter((date) => timeOf(date.end ?? date.start) >= now.getTime())
         .sort((a, b) => timeOf(a.start) - timeOf(b.start)),

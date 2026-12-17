@@ -11,6 +11,8 @@ type PageMetadataOptions = {
   title: string;
   path: string;
   description?: string;
+  /** Share image; the site's own when left out. */
+  image?: string;
 };
 
 /**
@@ -21,6 +23,7 @@ export function pageMetadata({
   title,
   path,
   description = DEFAULT_DESCRIPTION,
+  image = OG_IMAGE,
 }: PageMetadataOptions): Metadata {
   return {
     title: `${title} | Salsera Cubana`,
@@ -30,13 +33,13 @@ export function pageMetadata({
       url: path,
       title,
       description,
-      images: OG_IMAGE,
+      images: image,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: OG_IMAGE,
+      images: image,
     },
     other: {
       "twitter:url": new URL(path, SITE_URL).href,

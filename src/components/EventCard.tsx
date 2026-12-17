@@ -1,10 +1,17 @@
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { FaCalendarDays, FaLocationDot, FaTicket } from "react-icons/fa6";
 import { Button } from "@/components/Elements/Button/Button";
 import { DateBadge } from "@/components/Elements/DateBadge/DateBadge";
-import { eventAnchor, formatPrice, type EventDate, type SiteEvent } from "@/lib/events";
+import {
+  eventAnchor,
+  eventPath,
+  formatPrice,
+  type EventDate,
+  type SiteEvent,
+} from "@/lib/events";
 
 const dateTimeFormat = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("nl-BE", { ...options, timeZone: "Europe/Brussels" });
@@ -95,9 +102,12 @@ type EventCardProps = {
   event: SiteEvent;
   /** The first card is above the fold, so its cover shouldn't load lazily. */
   isFirst: boolean;
+  /** On the event's own page the title is the page's h1; on the list it links to that page. */
+  standalone?: boolean;
 };
 
-export default function EventCard({ event, isFirst }: EventCardProps) {
+export default function EventCard({ event, isFirst, standalone = false }: EventCardProps) {
+  const Title = standalone ? "h1" : "h2";
   const nextDate = new Date(event.dates[0].start);
   const { location } = event;
   const price = formatPrice(event);
@@ -142,9 +152,18 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
                 {event.eventType}
               </p>
             )}
-            <h2 className="font-title font-medium text-2xl md:text-4xl text-white leading-tight">
-              {event.title}
-            </h2>
+            <Title className="font-title font-medium text-2xl md:text-4xl text-white leading-tight">
+              {standalone ? (
+                event.title
+              ) : (
+                <Link
+                  href={eventPath(event)}
+                  className="hover:text-primary-text transition-colors"
+                >
+                  {event.title}
+                </Link>
+              )}
+            </Title>
             {event.summary && (
               <p className="text-lg text-foreground mt-2 leading-snug">
                 {event.summary}
@@ -206,8 +225,7 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
           </div>
         )}
 
-        {(event.registrationUrl || event.facebookUrl) && (
-          <div className="flex flex-wrap gap-4 mt-8">
+        <div className="flex flex-wrap gap-4 mt-8">
             {event.registrationUrl && (
               <Button
                 url={event.registrationUrl}
@@ -228,8 +246,15 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
                 Facebook event
               </Button>
             )}
-          </div>
-        )}
+            <Button
+              url={`${eventPath(event)}agenda.ics`}
+              target="_blank"
+              variant="monochrome"
+              className="text-center"
+            >
+              Zet in mijn agenda
+            </Button>
+        </div>
       </div>
     </article>
   );

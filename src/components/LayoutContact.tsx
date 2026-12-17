@@ -21,7 +21,7 @@ const contactOptions = [
 
 export default function LayoutContact() {
   return (
-    <div className="mt-12 md:mt-0">
+    <div id="contact" className="mt-12 md:mt-0 scroll-mt-20">
       <h2 className="sr-only">Contact</h2>
       <div className="mt-section pt-section">
         <div className="lg:py-6 xl:py-0">

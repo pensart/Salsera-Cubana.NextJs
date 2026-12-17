@@ -3,7 +3,8 @@ import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { DateBadge, type DateBadgeProps } from "@/components/Elements/DateBadge/DateBadge";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
-import { eventAnchor, getUpcomingEvents } from "@/lib/events";
+import { eventPath, getUpcomingEvents } from "@/lib/events";
+import TrialLesson from "@/components/Sections/TrialLesson";
 import { getLessonSchedule, lessonDayOf } from "@/lib/lessons";
 
 /** How many lesson days and events each column shows at most. */
@@ -128,7 +129,7 @@ export default async function HomeAgenda() {
     return (
       <AgendaRow
         key={event._id}
-        href={`/evenementen/#${eventAnchor(event._id)}`}
+        href={eventPath(event)}
         date={{
           weekday: eventWeekday.format(start),
           day: eventDay.format(start),
@@ -160,6 +161,7 @@ export default async function HomeAgenda() {
               het programma staat.
             </p>
           </div>
+          <TrialLesson className="mb-12" />
           <div className="grid lg:grid-cols-2 gap-x-10 gap-y-12">
             <AgendaColumn
               title="Eerstvolgende lessen"
