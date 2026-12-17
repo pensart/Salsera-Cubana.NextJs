@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import { getLessonSchedule, lessonDayOf } from "@/lib/lessons";
 import { pageMetadata } from "@/lib/metadata";
-import { SANITY_CACHE_TAG, sanityClient } from "@/lib/sanity";
 import {
   DanceClassDates,
   type DanceClassDatesMonthProps,
@@ -15,95 +14,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Salsa Cubana, Salsa Suelta en Bachata danslessen in Genk en Zonhoven voor beginners en halfgevorderden. Lessen op maandag in Genk, op donderdag en vrijdag in Zonhoven. Herhaal gratis je les op meerdere dagen. Ontdek onze unieke lesmethode met nieuwe figuren en uitgebreide herhaling.",
 });
-
-function getWeekNumber(date: Date): number {
-  const d = new Date(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
-  );
-  const dayNum = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
-}
-
-const LESSON_DATES_QUERY = `*[_id == "lessonSchedule"][0].dates`;
-
-/** Upcoming lessons from Sanity, grouped by week. Past dates drop off on their own. */
-async function getLessonSchedule() {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(SANITY_CACHE_TAG);
-
-  const lessonDates =
-    await sanityClient.fetch<string[] | null>(LESSON_DATES_QUERY);
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const upcomingDates: string[] = [];
-  const datesByWeek: Record<string, string[]> = {};
-  for (const dateStr of [...new Set(lessonDates)].sort()) {
-    const date = new Date(dateStr);
-    if (date < today) continue;
-    upcomingDates.push(dateStr);
-
-    const weekKey = `${date.getFullYear()}-W${getWeekNumber(date)}`;
-    (datesByWeek[weekKey] ??= []).push(dateStr);
-  }
-
-  return { year: today.getFullYear(), datesByWeek, upcomingDates };
-}
-
-type Lesson = { time: string; style: string; level?: string };
-
-const MIMOSA_ROUTE_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Molenweg+163+Zonhoven+Belgium";
-
-const GENK_ROUTE_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Noordlaan+111+Genk+Belgium";
-
-const MONDAY: Lesson[] = [
-  { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-  { time: "20:00", style: "Bachata", level: "Beginners Plus" },
-  { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
-];
-
-const THURSDAY: Lesson[] = [
-  { time: "19:00", style: "Bachata", level: "Beginners" },
-  { time: "20:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-  { time: "21:00", style: "Salsa Cubana", level: "Beginners" },
-];
-
-const FRIDAY: Lesson[] = [
-  { time: "19:00", style: "Salsa Cubana", level: "Halfgevorderden" },
-  { time: "20:00", style: "Salsa Cubana", level: "Beginners" },
-  { time: "21:00", style: "Salsa Suelta", level: "Beginners" },
-];
-
-/** Location and lessons per weekday (0 = Sunday … 6 = Saturday). */
-const LESSONS_BY_WEEKDAY: Record<
-  number,
-  { title: string; address: string; lessons: Lesson[]; routeUrl: string }
-> = {
-  1: {
-    title: "Casa Papá Giovanni",
-    address: "Noordlaan 111, Genk",
-    lessons: MONDAY,
-    routeUrl: GENK_ROUTE_URL,
-  },
-  4: {
-    title: "Café Mimosa",
-    address: "Molenweg 163, Zonhoven",
-    lessons: THURSDAY,
-    routeUrl: MIMOSA_ROUTE_URL,
-  },
-  5: {
-    title: "Café Mimosa",
-    address: "Molenweg 163, Zonhoven",
-    lessons: FRIDAY,
-    routeUrl: MIMOSA_ROUTE_URL,
-  },
-};
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const weekdayFormatter = new Intl.DateTimeFormat("nl-BE", { weekday: "long" });
@@ -120,7 +30,7 @@ function groupDatesByMonth(dates: string[]): DanceClassDatesMonthProps[] {
   for (const dateStr of dates) {
     const [year, month, day] = dateStr.split("-").map(Number);
     const date = new Date(year, month - 1, day);
-    const info = LESSONS_BY_WEEKDAY[date.getDay()];
+    const info = lessonDayOf(dateStr);
     const monthKey = dateStr.slice(0, 7);
 
     let group = months.get(monthKey);

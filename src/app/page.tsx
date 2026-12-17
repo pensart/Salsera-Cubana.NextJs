@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import HomeCourses from "@/components/HomeCourses";
-import HomeCoursesPoster from "@/components/HomeCoursesPoster";
+import HomeAgenda from "@/components/HomeAgenda";
 import HomeHero from "@/components/HomeHero";
 import {pageMetadata} from "@/lib/metadata";
 import {Team} from "@/components/Sections/Team";
@@ -14,7 +14,7 @@ export default async function HomePage() {
     return (
         <>
             <HomeHero/>
-            <HomeCoursesPoster/>
+            <HomeAgenda/>
             <HomeCourses/>
             {team && team.members.length > 0 && (
                 <Team kicker="Team"

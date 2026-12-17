@@ -40,8 +40,8 @@ export const Team = (
     }: TeamProps) => {
 
     return (
-        <section className={clsx('rte bg-black', className)}>
-            <LayoutOuterGrid className="pb-12 md:pb-20 xl:pb-32">
+        <section className={clsx('rte', className)}>
+            <LayoutOuterGrid className="pt-12 md:pt-20 xl:pt-32">
                 <div className="col-start-2">
                     <SectionIntro kicker={kicker} title={title} highlight={highlight} copy={copy}
                                   layout={introLayout}/>

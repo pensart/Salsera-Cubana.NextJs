@@ -90,6 +90,9 @@ function EventDetail({ icon: Icon, label, children }: EventDetailProps) {
   );
 }
 
+/** Id of an event's card on /evenementen/, so other pages can link straight to it. */
+export const eventAnchor = (id: string) => `event-${id}`;
+
 type EventCardProps = {
   event: SiteEvent;
   /** The first card is above the fold, so its cover shouldn't load lazily. */
@@ -101,7 +104,10 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
   const { location } = event;
 
   return (
-    <article className="grid grid-cols-1 lg:grid-cols-12 bg-black">
+    <article
+      id={eventAnchor(event._id)}
+      className="grid grid-cols-1 lg:grid-cols-12 bg-black scroll-mt-28"
+    >
       {event.cover && (
         <div className="lg:col-span-5 bg-neutral-950 p-6 md:p-10">
           <div className="lg:sticky lg:top-28">
@@ -128,7 +134,7 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
             <span className="font-mono text-xs uppercase">
               {weekdayFormat.format(nextDate)}
             </span>
-            <span className="font-title text-white text-4xl md:text-5xl py-1">
+            <span className="text-white text-4xl md:text-5xl py-1">
               {dayFormat.format(nextDate).padStart(2, "0")}
             </span>
             <span className="font-mono text-xs uppercase">
