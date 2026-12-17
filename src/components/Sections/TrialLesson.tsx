@@ -1,6 +1,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { CONTACT_HREF } from "@/components/LayoutContact";
 
 /** The free first week, with a call to get in touch. */
 export const TrialLesson = ({ className }: { className?: string }) => (
@@ -21,7 +22,7 @@ export const TrialLesson = ({ className }: { className?: string }) => (
       </p>
     </div>
     <Link
-      href="#contact"
+      href={CONTACT_HREF}
       className="group shrink-0 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-white hover:text-primary-text transition-colors"
     >
       Interesse? Neem contact op
