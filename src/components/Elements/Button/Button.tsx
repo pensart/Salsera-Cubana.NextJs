@@ -92,7 +92,8 @@ export const Button = (
         </>
     );
 
-    if (url && target === '_self' && !url.startsWith('http')) {
+    // Pages of this site go through Link; other addresses (https:, webcal:, mailto:, tel:) stay plain links.
+    if (url && target === '_self' && !/^[a-z][a-z\d+.-]*:/i.test(url)) {
         return (
             <Link href={url} className={className} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}>
                 {renderContent()}

@@ -6,6 +6,8 @@ import PageHeader from "@/components/PageHeader";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
 import { DanceClassDates } from "@/components/Sections/DanceClassDates";
 import TrialLesson from "@/components/Sections/TrialLesson";
+import { CONTACT_HREF } from "@/components/LayoutContact";
+import { LessonCalendar } from "@/components/Elements/LessonCalendar/LessonCalendar";
 import {
   LOCATIONS,
   getLessonSchedule,
@@ -97,7 +99,7 @@ function LocationCard({ location }: { location: LessonLocation }) {
 
       <div className="flex flex-col gap-3 pt-2 border-t border-foreground/15">
         <Link
-          href="#contact"
+          href={CONTACT_HREF}
           className="group inline-flex items-center gap-2 pt-4 font-mono text-xs uppercase tracking-wider text-white hover:text-primary-text transition-colors"
         >
           Interesse? Neem contact op
@@ -137,19 +139,22 @@ export default async function LocationPage({ params }: PageProps<"/danslessen/[l
             title: `Dansen in ${location.town}`,
             highlight: `elke ${dayList(location)}`,
             copy: (
-              <p>
-                In {location.name} geeft Salsera Cubana les in{" "}
-                {styles.join(", ").replace(/, ([^,]+)$/, " en $1")}, voor beginners en
-                halfgevorderden. Hieronder vind je alle komende lesdagen in {location.town}. Kijk
-                ook naar{" "}
-                <Link
-                  href="/danslessen/"
-                  className="underline hover:text-primary-text transition-colors"
-                >
-                  alle lesdagen
-                </Link>
-                : je les herhalen op een andere dag kost niets extra.
-              </p>
+              <>
+                <p>
+                  In {location.name} geeft Salsera Cubana les in{" "}
+                  {styles.join(", ").replace(/, ([^,]+)$/, " en $1")}, voor beginners en
+                  halfgevorderden. Hieronder vind je alle komende lesdagen in {location.town}. Kijk
+                  ook naar{" "}
+                  <Link
+                    href="/danslessen/"
+                    className="underline hover:text-primary-text transition-colors"
+                  >
+                    alle lesdagen
+                  </Link>
+                  : je les herhalen op een andere dag kost niets extra.
+                </p>
+                <LessonCalendar location={location} className="mt-8" />
+              </>
             ),
           }}
           months={groupDatesByMonth(dates)}

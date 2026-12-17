@@ -32,15 +32,18 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
-  manifest: "/site.webmanifest",
-  other: {
-    "apple-mobile-web-app-title": "www.salsera-cubana.be",
+  // Saved to the home screen, the site opens as an app (manifest.ts) named "Salsera Cubana".
+  appleWebApp: {
+    capable: true,
+    title: "Salsera Cubana",
+    statusBarStyle: "black",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

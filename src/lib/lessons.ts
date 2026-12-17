@@ -13,21 +13,30 @@ function getWeekNumber(date: Date): number {
 
 const LESSON_DATES_QUERY = `*[_id == "lessonSchedule"][0].dates`;
 
+/** Every lesson date in Sanity ("YYYY-MM-DD"), past ones too, sorted and without doubles. */
+export async function getAllLessonDates() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(SANITY_CACHE_TAG);
+
+  const lessonDates = await sanityClient.fetch<string[] | null>(LESSON_DATES_QUERY);
+  return [...new Set(lessonDates)].sort();
+}
+
 /** Upcoming lessons from Sanity, grouped by week. Past dates drop off on their own. */
 export async function getLessonSchedule() {
   "use cache";
   cacheLife("hours");
   cacheTag(SANITY_CACHE_TAG);
 
-  const lessonDates =
-    await sanityClient.fetch<string[] | null>(LESSON_DATES_QUERY);
+  const lessonDates = await getAllLessonDates();
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
   const upcomingDates: string[] = [];
   const datesByWeek: Record<string, string[]> = {};
-  for (const dateStr of [...new Set(lessonDates)].sort()) {
+  for (const dateStr of lessonDates) {
     const date = new Date(dateStr);
     if (date < today) continue;
     upcomingDates.push(dateStr);

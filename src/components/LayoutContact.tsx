@@ -1,6 +1,10 @@
 import Image from "next/image";
 import imgProfile from "@/assets/images/contact/tamara-colombat.jpg";
 
+/** The contact section is at the bottom of every page (root layout): link to it with this. */
+export const CONTACT_ID = "contact";
+export const CONTACT_HREF = `#${CONTACT_ID}`;
+
 const contactOptions = [
   {
     title: "E-mail",
@@ -21,7 +25,7 @@ const contactOptions = [
 
 export default function LayoutContact() {
   return (
-    <div id="contact" className="mt-12 md:mt-0 scroll-mt-20">
+    <div id={CONTACT_ID} className="mt-12 md:mt-0 scroll-mt-20">
       <h2 className="sr-only">Contact</h2>
       <div className="mt-section pt-section">
         <div className="lg:py-6 xl:py-0">

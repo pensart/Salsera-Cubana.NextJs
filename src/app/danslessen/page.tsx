@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
 import Faq from "@/components/Sections/Faq";
 import TrialLesson from "@/components/Sections/TrialLesson";
+import { LessonCalendar } from "@/components/Elements/LessonCalendar/LessonCalendar";
 import { getLessonSchedule } from "@/lib/lessons";
 import { getFaq } from "@/lib/faq";
 import { pageMetadata } from "@/lib/metadata";
@@ -33,7 +34,7 @@ const LESSON_CONCEPT = (
       knie krijgt, op jouw eigen tempo.
     </p>
 
-    <h3 className="text-xl font-title mb-4">
+    <h3 className="text-xl text-white font-title mb-4">
       Nieuwe figuren op maandag
     </h3>
 
@@ -43,18 +44,6 @@ const LESSON_CONCEPT = (
       introduceren we een gloednieuw figuur of een nieuwe combinatie. We
       nemen uitgebreid de tijd om de techniek en de &apos;sabor&apos;
       van dit nieuwe figuur aan te leren.
-    </p>
-
-    <h3 className="text-xl font-title mb-4">
-      Extra oefenen? Herhaal je les op donderdag of vrijdag!
-    </h3>
-
-    <p className="not-last:mb-4">
-      Heb je de smaak te pakken of wil je die nieuwe draai nog even
-      extra oefenen? Dat kan! Op{" "}
-      <span className="text-primary-text">donderdag</span> en{" "}
-      <span className="text-primary-text">vrijdag</span> geven we in
-      Zonhoven exact dezelfde salsales als op maandag in Genk.
     </p>
 
     <ul className="list-disc space-y-2 pl-4 not-last:mb-4">
@@ -101,19 +90,6 @@ export default async function DanslessenPage() {
             copy: (
               <>
                 <p>
-                  Hieronder vind je alle komende lesdagen, per maand. Op maandag
-                  dansen we in{" "}
-                  <Link href="/danslessen/genk/" className="underline hover:text-primary-text transition-colors">
-                    Genk
-                  </Link>
-                  , op donderdag en vrijdag in{" "}
-                  <Link href="/danslessen/zonhoven/" className="underline hover:text-primary-text transition-colors">
-                    Zonhoven
-                  </Link>
-                  . Kies
-                  zelf hoe vaak je komt: je les herhalen kost niets extra.
-                </p>
-                <p>
                   Elke laatste vrijdag van de maand begint de avond met een{" "}
                   <span className="text-primary-text">social</span>: gewoon
                   vrij dansen, gratis inkom voor onze leerlingen. Zin in meer? Bekijk ook onze{" "}
@@ -125,6 +101,7 @@ export default async function DanslessenPage() {
                   </Link>
                   .
                 </p>
+                <LessonCalendar className="mt-8" />
               </>
             ),
           }}
