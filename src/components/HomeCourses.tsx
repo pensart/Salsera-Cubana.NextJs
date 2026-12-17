@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ButtonLink from "@/components/ButtonLink";
+import { Button } from "@/components/Elements/Button/Button";
 import imgWide from "@/assets/images/home/alvaro-palacios-4WIYskwKAV0-unsplash.png";
 
 const highlights = [
@@ -30,7 +30,9 @@ export default function HomeCourses() {
               Kies jouw stijl: <br />
               <span className="text-white italic font-normal">Salsa &amp; Bachata</span>
             </h2>
-            <ButtonLink href="/danslessen">Danslessen meer info...</ButtonLink>
+            <Button url="/danslessen/" variant="white" className="self-start text-center">
+              Danslessen meer info
+            </Button>
           </div>
           <div className="flex flex-col rte leading-normal">
             <h3 className="h2">

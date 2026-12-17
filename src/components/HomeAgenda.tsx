@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { DateBadge, type DateBadgeProps } from "@/components/Elements/DateBadge/DateBadge";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
 import { eventAnchor, getUpcomingEvents } from "@/lib/events";
 import { getLessonSchedule, lessonDayOf } from "@/lib/lessons";
@@ -21,21 +22,9 @@ const lessonMonth = new Intl.DateTimeFormat("nl-BE", { month: "short" });
 
 const shortLabel = (value: string) => value.replace(".", "").slice(0, 3);
 
-type DateBadgeProps = { weekday: string; day: string; month: string };
-
-function DateBadge({ weekday, day, month }: DateBadgeProps) {
-  return (
-    <div className="shrink-0 w-20 md:w-24 flex flex-col items-center justify-center border-r border-foreground/15 pr-4 leading-none text-foreground/60">
-      <span className="font-mono text-xs uppercase">{shortLabel(weekday)}</span>
-      <span className="text-white text-3xl py-1">{day}</span>
-      <span className="font-mono text-xs uppercase">{shortLabel(month)}</span>
-    </div>
-  );
-}
-
 type AgendaRowProps = {
   href: string;
-  date: DateBadgeProps;
+  date: Pick<DateBadgeProps, "weekday" | "day" | "month" | "dateTime">;
   kicker?: string | null;
   title: string;
   children?: ReactNode;
@@ -48,7 +37,13 @@ function AgendaRow({ href, date, kicker, title, children }: AgendaRowProps) {
         href={href}
         className="group flex items-center gap-4 bg-black p-4 border-l-2 border-transparent hover:border-primary transition-colors"
       >
-        <DateBadge {...date} />
+        <DateBadge
+          {...date}
+          weekday={shortLabel(date.weekday)}
+          month={shortLabel(date.month)}
+          size="sm"
+          className="w-20 md:w-24 items-center border-r border-foreground/15 pr-4"
+        />
         <div className="min-w-0 grow">
           {kicker && (
             <p className="font-mono text-xs uppercase tracking-widest text-primary-text mb-1">
@@ -115,8 +110,9 @@ export default async function HomeAgenda() {
         href="/danslessen/"
         date={{
           weekday: lessonWeekday.format(date),
-          day: String(day).padStart(2, "0"),
+          day,
           month: lessonMonth.format(date),
+          dateTime: dateStr,
         }}
         kicker={info ? info.address.split(", ").at(-1) : null}
         title={info?.title ?? "Dansles"}
@@ -137,6 +133,7 @@ export default async function HomeAgenda() {
           weekday: eventWeekday.format(start),
           day: eventDay.format(start),
           month: eventMonth.format(start),
+          dateTime: event.dates[0].start,
         }}
         kicker={event.eventType}
         title={event.title}

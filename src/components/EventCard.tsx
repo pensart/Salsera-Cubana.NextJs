@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { FaCalendarDays, FaLocationDot, FaTicket } from "react-icons/fa6";
 import { Button } from "@/components/Elements/Button/Button";
+import { DateBadge } from "@/components/Elements/DateBadge/DateBadge";
 import { eventAnchor, formatPrice, type EventDate, type SiteEvent } from "@/lib/events";
 
 const dateTimeFormat = (options: Intl.DateTimeFormatOptions) =>
@@ -128,18 +129,13 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
         }
       >
         <header className="flex gap-5 md:gap-6 items-start mb-6">
-          <div className="shrink-0 w-20 md:w-24 flex flex-col items-center border border-primary/50 text-foreground/60 leading-none py-2">
-            <span className="font-mono text-xs uppercase">
-              {weekdayFormat.format(nextDate)}
-            </span>
-            <span className="text-white text-4xl md:text-5xl py-1">
-              {dayFormat.format(nextDate).padStart(2, "0")}
-            </span>
-            <span className="font-mono text-xs uppercase">
-              {shortMonthFormat.format(nextDate).replace(".", "")}{" "}
-              {yearFormat.format(nextDate)}
-            </span>
-          </div>
+          <DateBadge
+            weekday={weekdayFormat.format(nextDate)}
+            day={dayFormat.format(nextDate)}
+            month={`${shortMonthFormat.format(nextDate).replace(".", "")} ${yearFormat.format(nextDate)}`}
+            dateTime={event.dates[0].start}
+            className="w-20 md:w-24 items-center border border-primary/50 py-2"
+          />
           <div className="min-w-0">
             {event.eventType && (
               <p className="font-mono text-xs uppercase tracking-widest text-primary-text mb-2">
