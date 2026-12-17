@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { FaArrowDownLong } from "react-icons/fa6";
 import Swiper from "swiper";
@@ -30,6 +30,7 @@ const VISIBLE_THUMBS = 3;
 export default function HomeHero() {
   const mainRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   // Swiper starts here rather than through `swiper/react`, which creates its
   // instance during render. Autoplay reads the current time on creation, and
@@ -52,6 +53,9 @@ export default function HomeHero() {
       effect: "fade",
       fadeEffect: { crossFade: true },
       thumbs: { swiper: thumbs },
+      on: {
+        realIndexChange: (swiper) => setActiveIndex(swiper.realIndex),
+      },
     });
 
     return () => {
@@ -62,11 +66,16 @@ export default function HomeHero() {
 
   return (
     <div className="relative block">
-      <div ref={mainRef} className="relative swiper">
+      {/* Fills the screen; `svh` keeps it inside the visible area on phones with a browser bar.
+          In portrait it is never taller than 16/9 of the width. */}
+      <div
+        ref={mainRef}
+        className="relative swiper h-svh portrait:max-h-[calc(100vw*16/9)]"
+      >
         <div className="swiper-wrapper">
           {slides.map((slide, index) => (
             <div key={slide.src} className="swiper-slide">
-              <div className="relative w-full aspect-3x4 landscape:aspect-auto landscape:min-h-screen">
+              <div className="relative size-full">
                 <Image
                   src={slide.src}
                   fill
@@ -82,7 +91,7 @@ export default function HomeHero() {
       </div>
       <div className="absolute left-0 bottom-0 w-full h-2/3 md:h-1/2 bg-linear-to-t from-black z-10" />
       <div className="absolute left-0 bottom-5 md:bottom-10 w-full px-page z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-3 gap-x-10 items-end max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 landscape:grid-cols-2 lg:grid-cols-2 gap-y-3 gap-x-10 items-end max-w-7xl mx-auto">
           <div className="relative text-white text-shadow-lg/40 font-title">
             <h1 className="text-2xl md:text-4xl xl:text-6xl leading-tight font-medium">
               Salsera Cubana
@@ -92,6 +101,21 @@ export default function HomeHero() {
             </h2>
           </div>
           <div>
+            <div className="text-shadow-lg/40 mb-3" aria-hidden="true">
+              <p className="font-mono text-xs font-bold text-white tabular-nums mb-1">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(slides.length).padStart(2, "0")}
+              </p>
+              <div className="relative h-0.5 bg-white/40">
+                <div
+                  className="absolute inset-y-0 left-0 bg-white transition-transform duration-500 ease-out"
+                  style={{
+                    width: `${100 / slides.length}%`,
+                    transform: `translateX(${activeIndex * 100}%)`,
+                  }}
+                />
+              </div>
+            </div>
             <div ref={thumbsRef} className="swiper">
               <div className="swiper-wrapper">
                 {slides.map((slide, index) => (
