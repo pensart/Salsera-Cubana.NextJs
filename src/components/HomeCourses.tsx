@@ -16,7 +16,7 @@ const highlights = [
   {
     label: "Bachata:",
     title: "Zacht, ritmisch en sensueel",
-    body: "Bachata komt uit de Dominicaanse Republiek: een warme, romantische dans op een herkenbaar ritme. Je leert de basispas, de connectie met je partner en je eerste figuren. Kies voor Beginners op donderdag in Zonhoven of Beginners Plus op maandag in Genk. De reeks van 8 weken start op 18 januari in Genk en op 21 januari in Zonhoven.",
+    body: "Bachata komt uit de Dominicaanse Republiek: een warme, romantische dans op een herkenbaar ritme. Je leert de basispas, de connectie met je partner en je eerste figuren. Kies voor Beginners op donderdag in Zonhoven of Beginners Plus op maandag in Genk. Een reeks duurt 8 weken.",
   },
 ];
 

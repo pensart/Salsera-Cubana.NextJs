@@ -104,9 +104,16 @@ type EventCardProps = {
   isFirst: boolean;
   /** On the event's own page the title is the page's h1; on the list it links to that page. */
   standalone?: boolean;
+  /** Over already: no sign-up or calendar button. */
+  isPast?: boolean;
 };
 
-export default function EventCard({ event, isFirst, standalone = false }: EventCardProps) {
+export default function EventCard({
+  event,
+  isFirst,
+  standalone = false,
+  isPast = false,
+}: EventCardProps) {
   const Title = standalone ? "h1" : "h2";
   const nextDate = new Date(event.dates[0].start);
   const { location } = event;
@@ -226,7 +233,7 @@ export default function EventCard({ event, isFirst, standalone = false }: EventC
         )}
 
         <div className="flex flex-wrap gap-4 mt-8">
-            {event.registrationUrl && (
+            {event.registrationUrl && !isPast && (
               <Button
                 url={event.registrationUrl}
                 target="_blank"
@@ -246,14 +253,16 @@ export default function EventCard({ event, isFirst, standalone = false }: EventC
                 Facebook event
               </Button>
             )}
-            <Button
-              url={`${eventPath(event)}agenda.ics`}
-              target="_blank"
-              variant="monochrome"
-              className="text-center"
-            >
-              Zet in mijn agenda
-            </Button>
+            {!isPast && (
+              <Button
+                url={`${eventPath(event)}agenda.ics`}
+                target="_blank"
+                variant="monochrome"
+                className="text-center"
+              >
+                Zet in mijn agenda
+              </Button>
+            )}
         </div>
       </div>
     </article>

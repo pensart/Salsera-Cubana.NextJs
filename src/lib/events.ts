@@ -28,7 +28,7 @@ export type SiteEvent = {
   facebookUrl: string | null;
 };
 
-const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coalesce(end, start)) >= dateTime($now)]) > 0]{
+const EVENT_FIELDS = `{
   _id,
   title,
   "slug": slug.current,
@@ -49,6 +49,10 @@ const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coales
   registrationUrl,
   facebookUrl
 }`;
+
+const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coalesce(end, start)) >= dateTime($now)]) > 0]${EVENT_FIELDS}`;
+
+const EVENT_BY_SLUG_QUERY = `*[_type == "event" && (slug.current == $slug || _id == $slug)][0]${EVENT_FIELDS}`;
 
 /** "€5" for whole amounts, "€7,50" otherwise. */
 const euro = (amount: number) =>
@@ -74,6 +78,35 @@ export const eventPath = (event: Pick<SiteEvent, "_id" | "slug">) =>
 export async function getUpcomingEvent(slug: string) {
   const events = await getUpcomingEvents();
   return events.find((event) => eventSlug(event) === slug) ?? null;
+}
+
+/**
+ * Any event by its slug (or id), also one that is over, so a shared link keeps working.
+ * Upcoming: only its dates still to come. Past: all its dates, so the page can still show them.
+ */
+export async function getEvent(slug: string): Promise<{ event: SiteEvent; isPast: boolean } | null> {
+  const upcoming = await getUpcomingEvent(slug);
+  if (upcoming) return { event: upcoming, isPast: false };
+
+  const event = await getEventBySlug(slug);
+  if (!event?.dates?.length) return null;
+
+  return {
+    event: {
+      ...event,
+      title: event.title.replace(/\s+/g, " ").trim(),
+      dates: [...event.dates].sort((a, b) => timeOf(a.start) - timeOf(b.start)),
+    },
+    isPast: true,
+  };
+}
+
+async function getEventBySlug(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(SANITY_CACHE_TAG);
+
+  return sanityClient.fetch<SiteEvent | null>(EVENT_BY_SLUG_QUERY, { slug });
 }
 
 /** Id of an event's card on /evenementen/, so other pages can link straight to it. */
