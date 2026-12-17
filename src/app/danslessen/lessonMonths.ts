@@ -9,8 +9,14 @@ const monthTitleFormatter = new Intl.DateTimeFormat("nl-BE", {
 });
 const shortMonthFormatter = new Intl.DateTimeFormat("nl-BE", { month: "short" });
 
-/** Groups "YYYY-MM-DD" dates per month into DanceClassDates props. */
-export function groupDatesByMonth(dates: string[]): DanceClassDatesMonthProps[] {
+/**
+ * Groups "YYYY-MM-DD" dates per month into DanceClassDates props.
+ * With `linkLocations`, each date's location name links to its page (Genk, Zonhoven).
+ */
+export function groupDatesByMonth(
+  dates: string[],
+  { linkLocations = true }: { linkLocations?: boolean } = {},
+): DanceClassDatesMonthProps[] {
   const months = new Map<string, DanceClassDatesMonthProps>();
 
   for (const dateStr of dates) {
@@ -28,6 +34,7 @@ export function groupDatesByMonth(dates: string[]): DanceClassDatesMonthProps[] 
     group.items.push({
       id: dateStr,
       title: info?.title ?? "Dansles",
+      url: linkLocations && info ? `/danslessen/${info.location.slug}/` : undefined,
       lessons: info?.lessons ?? [],
       date: {
         day,

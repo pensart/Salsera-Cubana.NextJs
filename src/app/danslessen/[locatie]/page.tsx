@@ -157,7 +157,7 @@ export default async function LocationPage({ params }: PageProps<"/danslessen/[l
               </>
             ),
           }}
-          months={groupDatesByMonth(dates)}
+          months={groupDatesByMonth(dates, { linkLocations: false })}
           aside={<LocationCard location={location} />}
         />
       </main>

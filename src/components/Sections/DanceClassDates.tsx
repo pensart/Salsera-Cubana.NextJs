@@ -1,4 +1,6 @@
 import type {ReactNode} from "react";
+import Link from "next/link";
+import {FaArrowRightLong} from "react-icons/fa6";
 import LayoutGrid from "@/components/Foundations/Layout/LayoutGrid";
 import LayoutSticky from "@/components/Foundations/Layout/LayoutSticky";
 import LayoutOuterGrid from "@/components/Foundations/Layout/LayoutOuterGrid";
@@ -22,6 +24,8 @@ export type DanceClassDatesMonthProps = {
 export type DanceClassDateProps = {
     id: string;
     title: string;
+    /** Page of the location: the title links to it. */
+    url?: string;
     lessons: DanceClassDatesLessonProps[];
     date: DanceClassDatesDateProps;
     address?: string;
@@ -42,7 +46,7 @@ export type DanceClassDatesDateProps = {
     year: number;
 }
 
-const DanceClassDate = ({title, lessons, date, address, routeUrl}: DanceClassDateProps) => {
+const DanceClassDate = ({title, url, lessons, date, address, routeUrl}: DanceClassDateProps) => {
     return <div className="flex flex-col md:flex-row gap-2">
         <DateBadge weekday={date.weekday}
                    day={date.day}
@@ -52,7 +56,16 @@ const DanceClassDate = ({title, lessons, date, address, routeUrl}: DanceClassDat
         <div
             className="grow flex flex-col md:flex-row md:items-center gap-x-10 gap-y-3 bg-black text-foreground p-4">
             <div className="md:shrink-0 md:text-right">
-                <h3 className="font-title text-base text-primary-text">{title}</h3>
+                <h3 className="font-title text-base text-primary-text">
+                    {url ? (
+                        <Link href={url}
+                              className="group inline-flex items-center gap-2 hover:text-white transition-colors">
+                            {title}
+                            <FaArrowRightLong aria-hidden="true"
+                                              className="text-xs group-hover:translate-x-1 transition-transform"/>
+                        </Link>
+                    ) : title}
+                </h3>
                 {address && <p className="text-sm">{address}</p>}
                 {routeUrl && (
                     <p>
