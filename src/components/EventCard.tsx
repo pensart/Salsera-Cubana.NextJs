@@ -2,14 +2,15 @@ import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { FaCalendarDays, FaLocationDot, FaTicket } from "react-icons/fa6";
-import ButtonLink from "@/components/ButtonLink";
+import { Button } from "@/components/Elements/Button/Button";
 import type { EventDate, SiteEvent } from "@/lib/events";
 
 const dateTimeFormat = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("nl-BE", { ...options, timeZone: "Europe/Brussels" });
 
+const weekdayFormat = dateTimeFormat({ weekday: "long" });
 const dayFormat = dateTimeFormat({ day: "numeric" });
-const monthFormat = dateTimeFormat({ month: "long" });
+const shortMonthFormat = dateTimeFormat({ month: "short" });
 const yearFormat = dateTimeFormat({ year: "numeric" });
 const dateFormat = dateTimeFormat({
   weekday: "short",
@@ -18,34 +19,44 @@ const dateFormat = dateTimeFormat({
 });
 const timeFormat = dateTimeFormat({ hour: "2-digit", minute: "2-digit" });
 
-function formatEventDate({ start, end }: EventDate): string {
-  const date = dateFormat.format(new Date(start));
-  const time = timeFormat.format(new Date(start));
-  const label = date.charAt(0).toUpperCase() + date.slice(1);
+const capitalize = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
 
-  return end
-    ? `${label}, ${time} – ${timeFormat.format(new Date(end))}`
-    : `${label}, ${time}`;
+function formatEventDate({ start, end }: EventDate) {
+  const date = capitalize(dateFormat.format(new Date(start)));
+  const time = timeFormat.format(new Date(start));
+
+  return {
+    date,
+    time: end ? `${time} – ${timeFormat.format(new Date(end))}` : time,
+  };
 }
 
 const descriptionComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p className="not-last:mb-4">{children}</p>,
     h3: ({ children }) => (
-      <h3 className="text-lg font-bold text-white/80 leading-tight mb-4">
+      <h3 className="font-title text-xl text-white leading-snug mb-3">
         {children}
       </h3>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="flex flex-wrap gap-3 not-last:mb-4">{children}</ul>
+      <ul className="flex flex-wrap gap-2 not-last:mb-4">{children}</ul>
     ),
   },
   listItem: {
-    bullet: ({ children }) => <li>{children}</li>,
+    bullet: ({ children }) => (
+      <li className="text-sm border border-foreground/25 px-3 py-1">
+        {children}
+      </li>
+    ),
   },
   marks: {
+    strong: ({ children }) => (
+      <strong className="font-semibold text-white">{children}</strong>
+    ),
     link: ({ children, value }) => (
       <a
         href={value?.href}
@@ -61,14 +72,20 @@ const descriptionComponents: PortableTextComponents = {
 
 type EventDetailProps = {
   icon: ComponentType<{ className?: string }>;
+  label: string;
   children: ReactNode;
 };
 
-function EventDetail({ icon: Icon, children }: EventDetailProps) {
+function EventDetail({ icon: Icon, label, children }: EventDetailProps) {
   return (
-    <div className="flex gap-3">
-      <Icon className="text-primary mt-1 shrink-0" />
-      <div>{children}</div>
+    <div className="flex gap-3 py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+      <Icon className="text-primary-text mt-1 shrink-0" />
+      <div className="min-w-0">
+        <p className="font-mono text-xs uppercase tracking-wider text-foreground/60 mb-1">
+          {label}
+        </p>
+        <div className="text-white">{children}</div>
+      </div>
     </div>
   );
 }
@@ -81,106 +98,139 @@ type EventCardProps = {
 
 export default function EventCard({ event, isFirst }: EventCardProps) {
   const nextDate = new Date(event.dates[0].start);
-  const day = dayFormat.format(nextDate);
-  const month = monthFormat.format(nextDate);
-  const year = yearFormat.format(nextDate);
   const { location } = event;
 
   return (
-    <div className="rte flex flex-col sm:flex-row items-start gap-grid even:bg-black py-12 px-8">
-      <div className="hidden shrink-0 lg:flex items-center justify-center min-w-16">
-        <div className="flex flex-col items-center justify-center">
-          <div className="text-4xl font-bold">{day}</div>
-          <div>{month}</div>
-          <div>{year}</div>
+    <article className="grid grid-cols-1 lg:grid-cols-12 bg-black">
+      {event.cover && (
+        <div className="lg:col-span-5 bg-neutral-950 p-6 md:p-10">
+          <div className="lg:sticky lg:top-28">
+            <Image
+              src={event.cover.url}
+              width={event.cover.width}
+              height={event.cover.height}
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, (min-width: 640px) 448px, 100vw"
+              loading={isFirst ? "eager" : "lazy"}
+              className="w-full max-w-md mx-auto shadow-2xl shadow-black"
+              alt={event.cover.alt}
+            />
+          </div>
         </div>
-      </div>
-      <div className="w-full sm:w-auto shrink-0">
-        <p className="lg:hidden text-xl text-white font-bold mb-4">
-          {day} {month} {year}
-        </p>
+      )}
 
-        {event.cover && (
-          <Image
-            src={event.cover.url}
-            width={event.cover.width}
-            height={event.cover.height}
-            sizes="(min-width: 640px) 288px, 100vw"
-            loading={isFirst ? "eager" : "lazy"}
-            className="w-full sm:w-72"
-            alt={event.cover.alt}
-          />
-        )}
-      </div>
-      <div>
-        {event.eventType && (
-          <p className="text-xs uppercase mb-1">{event.eventType}</p>
-        )}
-        <h2 className="h2">
-          {event.title}
-        </h2>
-        {event.summary && (
-          <p className="text-lg font-medium text-white/80 leading-tight mb-4">
-            {event.summary}
-          </p>
-        )}
+      <div
+        className={
+          event.cover ? "lg:col-span-7 p-6 md:p-10" : "lg:col-span-12 p-6 md:p-10"
+        }
+      >
+        <header className="flex gap-5 md:gap-6 items-start mb-6">
+          <div className="shrink-0 w-20 md:w-24 flex flex-col items-center border border-primary/50 text-foreground/60 leading-none py-2">
+            <span className="font-mono text-xs uppercase">
+              {weekdayFormat.format(nextDate)}
+            </span>
+            <span className="font-title text-white text-4xl md:text-5xl py-1">
+              {dayFormat.format(nextDate).padStart(2, "0")}
+            </span>
+            <span className="font-mono text-xs uppercase">
+              {shortMonthFormat.format(nextDate).replace(".", "")}{" "}
+              {yearFormat.format(nextDate)}
+            </span>
+          </div>
+          <div className="min-w-0">
+            {event.eventType && (
+              <p className="font-mono text-xs uppercase tracking-widest text-primary-text mb-2">
+                {event.eventType}
+              </p>
+            )}
+            <h2 className="font-title font-medium text-2xl md:text-4xl text-white leading-tight">
+              {event.title}
+            </h2>
+            {event.summary && (
+              <p className="text-lg text-foreground mt-2 leading-snug">
+                {event.summary}
+              </p>
+            )}
+          </div>
+        </header>
 
-        <div className="space-y-3 mb-6">
-          <EventDetail icon={FaCalendarDays}>
-            <ul>
-              {event.dates.map((date) => (
-                <li key={date.start}>{formatEventDate(date)}</li>
-              ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-foreground/15 border-y border-foreground/15 mb-8">
+          <EventDetail
+            icon={FaCalendarDays}
+            label={event.dates.length > 1 ? "Data" : "Wanneer"}
+          >
+            <ul className="space-y-2">
+              {event.dates.map((date) => {
+                const { date: label, time } = formatEventDate(date);
+                return (
+                  <li key={date.start}>
+                    <span className="block">{label}</span>
+                    <span className="block text-sm text-foreground tabular-nums">
+                      {time}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </EventDetail>
           {location?.name && (
-            <EventDetail icon={FaLocationDot}>
+            <EventDetail icon={FaLocationDot} label="Waar">
               <p>{location.name}</p>
               {location.address && (
                 <>
-                  <p>{location.address}</p>
-                  <p>
-                    <a
-                      href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-neutral-400 underline hover:text-primary-text transition-colors"
-                    >
-                      Google route
-                    </a>
-                  </p>
+                  <p className="text-sm text-foreground">{location.address}</p>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-foreground/70 underline hover:text-primary-text transition-colors"
+                  >
+                    Google route
+                  </a>
                 </>
               )}
             </EventDetail>
           )}
           {event.price && (
-            <EventDetail icon={FaTicket}>{event.price}</EventDetail>
+            <EventDetail icon={FaTicket} label="Prijs">
+              {event.price}
+            </EventDetail>
           )}
         </div>
 
-        <div className="leading-relaxed">
-          {event.description && (
+        {event.description && (
+          <div className="max-w-prose leading-relaxed text-foreground">
             <PortableText
               value={event.description}
               components={descriptionComponents}
             />
-          )}
-          {(event.registrationUrl || event.facebookUrl) && (
-            <div className="flex flex-wrap gap-3 mt-4">
-              {event.registrationUrl && (
-                <ButtonLink href={event.registrationUrl} external>
-                  Inschrijven
-                </ButtonLink>
-              )}
-              {event.facebookUrl && (
-                <ButtonLink href={event.facebookUrl} external>
-                  Facebook event
-                </ButtonLink>
-              )}
-            </div>
-          )}
-        </div>
+          </div>
+        )}
+
+        {(event.registrationUrl || event.facebookUrl) && (
+          <div className="flex flex-wrap gap-4 mt-8">
+            {event.registrationUrl && (
+              <Button
+                url={event.registrationUrl}
+                target="_blank"
+                variant="primary"
+                className="text-center"
+              >
+                Inschrijven
+              </Button>
+            )}
+            {event.facebookUrl && (
+              <Button
+                url={event.facebookUrl}
+                target="_blank"
+                variant="monochrome"
+                className="text-center"
+              >
+                Facebook event
+              </Button>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
