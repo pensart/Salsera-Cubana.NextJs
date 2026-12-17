@@ -26,13 +26,17 @@ function postalAddress(address: string) {
 }
 
 /**
- * Reads an amount like "€5 enkel contant" or "€ 7,50", or exactly "Gratis" as 0.
- * "Gratis voor leerlingen" is not free for everyone, so like any other text it gives no offer.
+ * The entry fee from the Studio's amount field. Until an event moves over, its old free text is
+ * read instead: an amount like "€5 enkel contant", or exactly "Gratis" as 0. "Gratis voor
+ * leerlingen" is not free for everyone, so like any other text it gives no offer.
  */
-function offer(price: string | null, url: string) {
-  const amount = /^\s*gratis[\s.!]*$/i.test(price ?? "")
-    ? "0"
-    : price?.match(/€\s*(\d+(?:[.,]\d{1,2})?)/)?.[1];
+function offer({ priceAmount, price }: SiteEvent, url: string) {
+  const amount =
+    priceAmount != null
+      ? String(priceAmount)
+      : /^\s*gratis[\s.!]*$/i.test(price ?? "")
+        ? "0"
+        : price?.match(/€\s*(\d+(?:[.,]\d{1,2})?)/)?.[1];
   if (!amount) return undefined;
 
   return {
@@ -58,7 +62,7 @@ export function eventsJsonLd(events: SiteEvent[]) {
       [event.summary, event.description && toPlainText(event.description)]
         .filter(Boolean)
         .join("\n\n") || undefined;
-    const eventOffer = offer(event.price, event.registrationUrl ?? url);
+    const eventOffer = offer(event, event.registrationUrl ?? url);
 
     return event.dates.map((date) => ({
       "@context": "https://schema.org",

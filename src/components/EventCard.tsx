@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { FaCalendarDays, FaLocationDot, FaTicket } from "react-icons/fa6";
 import { Button } from "@/components/Elements/Button/Button";
-import { eventAnchor, type EventDate, type SiteEvent } from "@/lib/events";
+import { eventAnchor, formatPrice, type EventDate, type SiteEvent } from "@/lib/events";
 
 const dateTimeFormat = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("nl-BE", { ...options, timeZone: "Europe/Brussels" });
@@ -99,6 +99,7 @@ type EventCardProps = {
 export default function EventCard({ event, isFirst }: EventCardProps) {
   const nextDate = new Date(event.dates[0].start);
   const { location } = event;
+  const price = formatPrice(event);
 
   return (
     <article
@@ -193,9 +194,9 @@ export default function EventCard({ event, isFirst }: EventCardProps) {
               )}
             </EventDetail>
           )}
-          {event.price && (
+          {price && (
             <EventDetail icon={FaTicket} label="Prijs">
-              {event.price}
+              {price}
             </EventDetail>
           )}
         </div>

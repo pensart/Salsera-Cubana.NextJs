@@ -15,6 +15,10 @@ export type SiteEvent = {
   /** Only the dates still to come, soonest first. Always holds at least one. */
   dates: EventDate[];
   location: { name: string | null; address: string | null } | null;
+  /** Entry fee in euro, 0 when free. Null when none is mentioned. */
+  priceAmount: number | null;
+  cashOnly: boolean | null;
+  /** Old free-text price, until it is moved over to `priceAmount` in the Studio. */
   price: string | null;
   cover: { url: string; width: number; height: number; alt: string } | null;
   description: PortableTextBlock[] | null;
@@ -29,6 +33,8 @@ const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coales
   summary,
   dates[]{ start, end },
   location{ name, address },
+  priceAmount,
+  cashOnly,
   price,
   "cover": select(defined(cover.asset) => cover{
     alt,
@@ -40,6 +46,19 @@ const UPCOMING_EVENTS_QUERY = `*[_type == "event" && count(dates[dateTime(coales
   registrationUrl,
   facebookUrl
 }`;
+
+/** "€5" for whole amounts, "€7,50" otherwise. */
+const euro = (amount: number) =>
+  Number.isInteger(amount) ? `€${amount}` : `€${amount.toFixed(2).replace(".", ",")}`;
+
+/** "Gratis", "€5", "€7,50 · enkel contant", or the old free text. Null when nothing is mentioned. */
+export function formatPrice({ priceAmount, cashOnly, price }: SiteEvent): string | null {
+  if (priceAmount == null) return price;
+  if (priceAmount === 0) return "Gratis";
+
+  const amount = euro(priceAmount);
+  return cashOnly ? `${amount} · enkel contant` : amount;
+}
 
 /** Id of an event's card on /evenementen/, so other pages can link straight to it. */
 export const eventAnchor = (id: string) => `event-${id}`;
